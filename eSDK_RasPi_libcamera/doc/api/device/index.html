@@ -1,0 +1,469 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Device Control Interface &mdash; e-SDK Document 1.2.28.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="../../genindex.html"/>
+        <link rel="search" title="Search" href="../../search.html"/>
+    <link rel="top" title="e-SDK Document 1.2.28.0 documentation" href="../../index.html"/>
+        <link rel="up" title="e-SDK API" href="../index.html"/>
+        <link rel="next" title="es_device.h" href="header.html"/>
+        <link rel="prev" title="es_module.h" href="../module/header.html"/> 
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home">
+          
+
+          <!--
+            
+            <img src="../../_static/lucid-white.svg" class="logo" />
+          -->
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.2.28
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome to e-SDK’s documentation!</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">e-SDK API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../sdk/index.html">eSDK common functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module/index.html">Camera Module Interface</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Device Control Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="header.html">es_device.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="imx500/index.html">IMX500 Specific API</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="imx500/index.html">IMX500 Specific API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../i2c/index.html">I2C Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spi/index.html">SPI Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../types.html">e-SDK types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contact.html">Contact Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../revision.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">e-SDK Document</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">e-SDK API</a> &raquo;</li>
+        
+      <li>Device Control Interface</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="device-control-interface">
+<h1>Device Control Interface<a class="headerlink" href="#device-control-interface" title="Permalink to this headline">¶</a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="header.html">es_device.h</a></li>
+<li class="toctree-l1"><a class="reference internal" href="imx500/index.html">IMX500 Specific API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="imx500/header.html">device/es_imx500.h</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<p>Device control related functions (Device Control Interface: general) </p>
+<p><dl class="simple">
+<dt><strong>Version</strong></dt><dd><p>1.0.0 </p>
+</dd>
+</dl>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-typedefs">Typedefs</p>
+<dl class="cpp type">
+<dt id="_CPPv414esDeviceHandle">
+<span id="_CPPv314esDeviceHandle"></span><span id="_CPPv214esDeviceHandle"></span><span id="esDeviceHandle"></span><span class="target" id="es__device_8h_1aa41d8f3b57540b24f7e587b19b790da1"></span><em class="property"><span class="pre">typedef</span> </em><em class="property"><span class="pre">const</span></em> <span class="pre">void</span> <span class="pre">*</span><code class="sig-name descname"><span class="pre">esDeviceHandle</span></code><a class="headerlink" href="#_CPPv414esDeviceHandle" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Handle for the device </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
+<dl class="cpp enum">
+<dt id="_CPPv414ES_DEVICE_TYPE">
+<span id="_CPPv314ES_DEVICE_TYPE"></span><span id="_CPPv214ES_DEVICE_TYPE"></span><span class="target" id="es__device_8h_1a1fab79449e2b99dd3bfffb0f156b1801"></span><em class="property"><span class="pre">enum</span> </em><code class="sig-name descname"><span class="pre">ES_DEVICE_TYPE</span></code><a class="headerlink" href="#_CPPv414ES_DEVICE_TYPE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>This enum represents the Type of device </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_DEVICE_TYPE22ES_DEVICE_TYPE_UNKNOWNE">
+<span id="_CPPv3N14ES_DEVICE_TYPE22ES_DEVICE_TYPE_UNKNOWNE"></span><span id="_CPPv2N14ES_DEVICE_TYPE22ES_DEVICE_TYPE_UNKNOWNE"></span><span class="target" id="es__device_8h_1a1fab79449e2b99dd3bfffb0f156b1801a3337b56973196daeb6947d2109b11d81"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_DEVICE_TYPE_UNKNOWN</span></code><a class="headerlink" href="#_CPPv4N14ES_DEVICE_TYPE22ES_DEVICE_TYPE_UNKNOWNE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_DEVICE_TYPE27ES_DEVICE_TYPE_IMAGE_SENSORE">
+<span id="_CPPv3N14ES_DEVICE_TYPE27ES_DEVICE_TYPE_IMAGE_SENSORE"></span><span id="_CPPv2N14ES_DEVICE_TYPE27ES_DEVICE_TYPE_IMAGE_SENSORE"></span><span class="target" id="es__device_8h_1a1fab79449e2b99dd3bfffb0f156b1801a088ae2f288eae5bbe96ea913e10bca4d"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_DEVICE_TYPE_IMAGE_SENSOR</span></code><a class="headerlink" href="#_CPPv4N14ES_DEVICE_TYPE27ES_DEVICE_TYPE_IMAGE_SENSORE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_DEVICE_TYPE21ES_DEVICE_TYPE_EEPROME">
+<span id="_CPPv3N14ES_DEVICE_TYPE21ES_DEVICE_TYPE_EEPROME"></span><span id="_CPPv2N14ES_DEVICE_TYPE21ES_DEVICE_TYPE_EEPROME"></span><span class="target" id="es__device_8h_1a1fab79449e2b99dd3bfffb0f156b1801a5e0de4546d9026e1068bf20af24618ed"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_DEVICE_TYPE_EEPROM</span></code><a class="headerlink" href="#_CPPv4N14ES_DEVICE_TYPE21ES_DEVICE_TYPE_EEPROME" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_DEVICE_TYPE24ES_DEVICE_TYPE_SPI_FLASHE">
+<span id="_CPPv3N14ES_DEVICE_TYPE24ES_DEVICE_TYPE_SPI_FLASHE"></span><span id="_CPPv2N14ES_DEVICE_TYPE24ES_DEVICE_TYPE_SPI_FLASHE"></span><span class="target" id="es__device_8h_1a1fab79449e2b99dd3bfffb0f156b1801ae189289b1bff701979598c4fcb8bd2e7"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_DEVICE_TYPE_SPI_FLASH</span></code><a class="headerlink" href="#_CPPv4N14ES_DEVICE_TYPE24ES_DEVICE_TYPE_SPI_FLASHE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_DEVICE_TYPE33ES_DEVICE_TYPE_TEMPERATURE_SENSORE">
+<span id="_CPPv3N14ES_DEVICE_TYPE33ES_DEVICE_TYPE_TEMPERATURE_SENSORE"></span><span id="_CPPv2N14ES_DEVICE_TYPE33ES_DEVICE_TYPE_TEMPERATURE_SENSORE"></span><span class="target" id="es__device_8h_1a1fab79449e2b99dd3bfffb0f156b1801a7ab557d90a35926e4f15925fea4479af"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_DEVICE_TYPE_TEMPERATURE_SENSOR</span></code><a class="headerlink" href="#_CPPv4N14ES_DEVICE_TYPE33ES_DEVICE_TYPE_TEMPERATURE_SENSORE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt id="_CPPv412esDeviceOpenP14esDeviceHandle14esModuleHandlei">
+<span id="_CPPv312esDeviceOpenP14esDeviceHandle14esModuleHandlei"></span><span id="_CPPv212esDeviceOpenP14esDeviceHandle14esModuleHandlei"></span><span id="esDeviceOpen__esDeviceHandleP.esModuleHandle.i"></span><span class="target" id="es__device_8h_1a54525d74daa5f56e81569150d0eb945f"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esDeviceOpen</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv414esDeviceHandle" title="esDeviceHandle"><span class="pre">esDeviceHandle</span></a> <span class="pre">*</span><em><span class="pre">outDevice</span></em>, <a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <em><span class="pre">inIndex</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412esDeviceOpenP14esDeviceHandle14esModuleHandlei" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esDeviceOpen</strong> opens and initializes a device from the specified module handle. The opened device must be closed (<strong>esDeviceClose</strong>) when no longer needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[out] outDevice</strong> – Opend, reday-to-use handle for the device </p></li>
+<li><p><strong>[in] inModule</strong> – Handle for the module </p></li>
+<li><p><strong>[in] inIndex</strong> – Index of the device device </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv413esDeviceClose14esDeviceHandle">
+<span id="_CPPv313esDeviceClose14esDeviceHandle"></span><span id="_CPPv213esDeviceClose14esDeviceHandle"></span><span id="esDeviceClose__esDeviceHandle"></span><span class="target" id="es__device_8h_1a030a3a1fcf218fdcaa68071865088e70"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esDeviceClose</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv414esDeviceHandle" title="esDeviceHandle"><span class="pre">esDeviceHandle</span></a> <em><span class="pre">inDevice</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413esDeviceClose14esDeviceHandle" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esDeviceClose</strong> closes and cleans up a device opened by <strong>esDeviceOpen</strong>. The opened device must be closed by this function when no longer needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>[in] inDevice</strong> – Handle of the device for closing </p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv414esDeviceGetNum14esModuleHandlePi">
+<span id="_CPPv314esDeviceGetNum14esModuleHandlePi"></span><span id="_CPPv214esDeviceGetNum14esModuleHandlePi"></span><span id="esDeviceGetNum__esModuleHandle.iP"></span><span class="target" id="es__device_8h_1a1e999dd8ab55ee90a9afe215d1348361"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esDeviceGetNum</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <span class="pre">*</span><em><span class="pre">outNum</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv414esDeviceGetNum14esModuleHandlePi" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esDeviceGetNum</strong> retrieves the number of the device associated with the specified module handle</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[out] outNum</strong> – Number of the device </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv413esDeviceGetID14esModuleHandleiP6uint32">
+<span id="_CPPv313esDeviceGetID14esModuleHandleiP6uint32"></span><span id="_CPPv213esDeviceGetID14esModuleHandleiP6uint32"></span><span id="esDeviceGetID__esModuleHandle.i.uint32P"></span><span class="target" id="es__device_8h_1af303fe58017fa46d2ba59c5948c4488c"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esDeviceGetID</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <em><span class="pre">inIndex</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <span class="pre">*</span><em><span class="pre">outID</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413esDeviceGetID14esModuleHandleiP6uint32" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esDeviceGetID</strong> retrieves the ID of the device associated with the specified module handle</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[in] inIndex</strong> – Index of the device </p></li>
+<li><p><strong>[out] outID</strong> – ID of the device </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv415esDeviceGetType14esModuleHandleiP14ES_DEVICE_TYPE">
+<span id="_CPPv315esDeviceGetType14esModuleHandleiP14ES_DEVICE_TYPE"></span><span id="_CPPv215esDeviceGetType14esModuleHandleiP14ES_DEVICE_TYPE"></span><span id="esDeviceGetType__esModuleHandle.i.ES_DEVICE_TYPEP"></span><span class="target" id="es__device_8h_1a8d66fd0a4d11542b18e50cf3361e1cd6"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esDeviceGetType</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <em><span class="pre">inIndex</span></em>, <a class="reference internal" href="#_CPPv414ES_DEVICE_TYPE" title="ES_DEVICE_TYPE"><span class="pre">ES_DEVICE_TYPE</span></a> <span class="pre">*</span><em><span class="pre">outType</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415esDeviceGetType14esModuleHandleiP14ES_DEVICE_TYPE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esDeviceGetType</strong> retrieves the type of the device associated with the specified module handle</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[in] inIndex</strong> – Index of the device </p></li>
+<li><p><strong>[out] outType</strong> – Type of the device </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv415esDeviceGetName14esModuleHandleiP6size_tPc">
+<span id="_CPPv315esDeviceGetName14esModuleHandleiP6size_tPc"></span><span id="_CPPv215esDeviceGetName14esModuleHandleiP6size_tPc"></span><span id="esDeviceGetName__esModuleHandle.i.sP.cP"></span><span class="target" id="es__device_8h_1a799116ed591b51456554c9d147370cee"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esDeviceGetName</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <em><span class="pre">inIndex</span></em>, <span class="pre">size_t</span> <span class="pre">*</span><em><span class="pre">ioBufSize</span></em>, <span class="pre">char</span> <span class="pre">*</span><em><span class="pre">outBuf</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415esDeviceGetName14esModuleHandleiP6size_tPc" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esDeviceGetName</strong> copies the name of the device specified by an index into the buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[in] inIndex</strong> – Index of the capture device </p></li>
+<li><p><strong>[inout] ioBufSize</strong> – Size of the buffer (The function sets the length of the name copied into the buffer) </p></li>
+<li><p><strong>[out] outBuf</strong> – Buffer for storing the name of the device (Null terminated char string) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv421esDeviceGetPowerState14esDeviceHandleP14ES_POWER_STATE">
+<span id="_CPPv321esDeviceGetPowerState14esDeviceHandleP14ES_POWER_STATE"></span><span id="_CPPv221esDeviceGetPowerState14esDeviceHandleP14ES_POWER_STATE"></span><span id="esDeviceGetPowerState__esDeviceHandle.ES_POWER_STATEP"></span><span class="target" id="es__device_8h_1a9f924dc5baf8eca7004b50ec1b3cd813"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esDeviceGetPowerState</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv414esDeviceHandle" title="esDeviceHandle"><span class="pre">esDeviceHandle</span></a> <em><span class="pre">inDevice</span></em>, <a class="reference internal" href="../types.html#_CPPv414ES_POWER_STATE" title="ES_POWER_STATE"><span class="pre">ES_POWER_STATE</span></a> <span class="pre">*</span><em><span class="pre">outState</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421esDeviceGetPowerState14esDeviceHandleP14ES_POWER_STATE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esDeviceGetPowerState</strong> retrieves the power status of the device specified by the device handle. Depending of the device type, this function might no be supported. In such case, the function returns ES_NOT_SUPPORTED</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inDevice</strong> – Handle of the device </p></li>
+<li><p><strong>[out] outState</strong> – Power status of the device </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv421esDeviceSetPowerState14esDeviceHandle14ES_POWER_STATE">
+<span id="_CPPv321esDeviceSetPowerState14esDeviceHandle14ES_POWER_STATE"></span><span id="_CPPv221esDeviceSetPowerState14esDeviceHandle14ES_POWER_STATE"></span><span id="esDeviceSetPowerState__esDeviceHandle.ES_POWER_STATE"></span><span class="target" id="es__device_8h_1a0cbec5f6550ae0bbafbfc11a6e2f6afe"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esDeviceSetPowerState</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv414esDeviceHandle" title="esDeviceHandle"><span class="pre">esDeviceHandle</span></a> <em><span class="pre">inDevice</span></em>, <a class="reference internal" href="../types.html#_CPPv414ES_POWER_STATE" title="ES_POWER_STATE"><span class="pre">ES_POWER_STATE</span></a> <em><span class="pre">inState</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421esDeviceSetPowerState14esDeviceHandle14ES_POWER_STATE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esDeviceSetPowerState</strong> sets the power status of the device specified by the device handle. Depending of the device type, this function might no be supported. In such case, the function returns ES_NOT_SUPPORTED</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inDevice</strong> – Handle of the device </p></li>
+<li><p><strong>[in] inState</strong> – Power status of the device </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv413esDeviceReset14esDeviceHandle">
+<span id="_CPPv313esDeviceReset14esDeviceHandle"></span><span id="_CPPv213esDeviceReset14esDeviceHandle"></span><span id="esDeviceReset__esDeviceHandle"></span><span class="target" id="es__device_8h_1ace35b36c1d6ef0ffaa4db4a5b82b5d42"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esDeviceReset</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv414esDeviceHandle" title="esDeviceHandle"><span class="pre">esDeviceHandle</span></a> <em><span class="pre">inDevice</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413esDeviceReset14esDeviceHandle" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esDeviceReset</strong> resets the device specified by the device handle. Depending of the device type, this function might no be supported. In such case, the function returns ES_NOT_SUPPORTED</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>[in] inDevice</strong> – Handle of the device </p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="header.html" class="btn btn-neutral float-right" title="es_device.h" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="../module/header.html" class="btn btn-neutral" title="es_module.h" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2021-2019, Lucid Vision Labs.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../../',
+            VERSION:'1.2.28.0',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../../_static/jquery.js"></script>
+      <script type="text/javascript" src="../../_static/underscore.js"></script>
+      <script type="text/javascript" src="../../_static/doctools.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>

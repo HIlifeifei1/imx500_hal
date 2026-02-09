@@ -1,0 +1,419 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>es_device.h &mdash; e-SDK Document 1.2.28.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="../../genindex.html"/>
+        <link rel="search" title="Search" href="../../search.html"/>
+    <link rel="top" title="e-SDK Document 1.2.28.0 documentation" href="../../index.html"/>
+        <link rel="up" title="Device Control Interface" href="index.html"/>
+        <link rel="next" title="IMX500 Specific API" href="imx500/index.html"/>
+        <link rel="prev" title="Device Control Interface" href="index.html"/> 
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home">
+          
+
+          <!--
+            
+            <img src="../../_static/lucid-white.svg" class="logo" />
+          -->
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.2.28
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome to e-SDK’s documentation!</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">e-SDK API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../sdk/index.html">eSDK common functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module/index.html">Camera Module Interface</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Device Control Interface</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">es_device.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="imx500/index.html">IMX500 Specific API</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="imx500/index.html">IMX500 Specific API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../i2c/index.html">I2C Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spi/index.html">SPI Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../types.html">e-SDK types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contact.html">Contact Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../revision.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">e-SDK Document</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">e-SDK API</a> &raquo;</li>
+        
+          <li><a href="index.html">Device Control Interface</a> &raquo;</li>
+        
+      <li>es_device.h</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="es-device-h">
+<h1>es_device.h<a class="headerlink" href="#es-device-h" title="Permalink to this headline">¶</a></h1>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// =============================================================================</span>
+<span class="c1">// es_device.h</span>
+<span class="c1">//</span>
+<span class="c1">//  Copyright (C) 2019 Lucid Vision Labs, Inc. All Rights Reserved.</span>
+<span class="c1">//</span>
+<span class="c1">//  This software is the confidential and proprietary information of</span>
+<span class="c1">//  Lucid Vision Labs, Inc. (&quot;Confidential Information&quot;). You shall not</span>
+<span class="c1">//  disclose such Confidential Information and shall use it only in</span>
+<span class="c1">//  accordance with the terms of the license agreement you entered into</span>
+<span class="c1">//  with Lucid Vision Labs, Inc.</span>
+<span class="c1">//</span>
+<span class="c1">//  LUCID VISION LABS, INC. MAKES NO REPRESENTATIONS OR WARRANTIES ABOUT THE</span>
+<span class="c1">//  SUITABILITY OF THE SOFTWARE, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT</span>
+<span class="c1">//  LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR</span>
+<span class="c1">//  A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. LUCID VISION LABS, INC. SHALL NOT</span>
+<span class="c1">//  BE LIABLE FOR ANY DAMAGES SUFFERED BY LICENSEE AS A RESULT OF USING,</span>
+<span class="c1">//  MODIFYING OR DISTRIBUTING THIS SOFTWARE OR ITS DERIVATIVES.</span>
+<span class="c1">// =============================================================================</span>
+<span class="cm">/*!</span>
+<span class="cm">  \file     es_device.h</span>
+<span class="cm">  \version  1.0.0</span>
+<span class="cm">  \brief    Device control related functions (Device Control Interface: general)</span>
+<span class="cm">*/</span>
+
+<span class="cp">#ifndef E_SDK_DEVICE_H_</span>
+<span class="cp">#define E_SDK_DEVICE_H_</span>
+<span class="cp">#ifdef __cplusplus</span>
+<span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="p">{</span>
+<span class="cp">#endif</span>
+
+<span class="c1">// Includes --------------------------------------------------------------------</span>
+<span class="cp">#include</span> <span class="cpf">&quot;es_types.h&quot;</span><span class="cp"></span>
+
+<span class="c1">// Typdefs ---------------------------------------------------------------------</span>
+<span class="c1">// -----------------------------------------------------------------------------</span>
+<span class="c1">//  esDeviceHandle</span>
+<span class="c1">// -----------------------------------------------------------------------------</span>
+<span class="cm">/**</span>
+<span class="cm">* Handle for the device</span>
+<span class="cm">*/</span>
+<span class="k">typedef</span> <span class="k">const</span> <span class="kt">void</span>  <span class="o">*</span><span class="n">esDeviceHandle</span><span class="p">;</span>
+
+<span class="c1">// Enums -----------------------------------------------------------------------</span>
+<span class="c1">// -----------------------------------------------------------------------------</span>
+<span class="c1">//  ES_CAP_PARAM</span>
+<span class="c1">// -----------------------------------------------------------------------------</span>
+<span class="cm">/**</span>
+<span class="cm">* This enum represents the Type of device</span>
+<span class="cm">*/</span>
+<span class="k">typedef</span> <span class="k">enum</span>
+<span class="p">{</span>
+  <span class="n">ES_DEVICE_TYPE_UNKNOWN</span>            <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>        <span class="cm">/*!&lt;  */</span>
+  <span class="n">ES_DEVICE_TYPE_IMAGE_SENSOR</span>       <span class="o">=</span> <span class="mh">0x10</span><span class="p">,</span>     <span class="cm">/*!&lt;  */</span>
+  <span class="n">ES_DEVICE_TYPE_EEPROM</span>             <span class="o">=</span> <span class="mh">0x20</span><span class="p">,</span>     <span class="cm">/*!&lt;  */</span>
+  <span class="n">ES_DEVICE_TYPE_SPI_FLASH</span>          <span class="o">=</span> <span class="mh">0x30</span><span class="p">,</span>     <span class="cm">/*!&lt;  */</span>
+  <span class="n">ES_DEVICE_TYPE_TEMPERATURE_SENSOR</span> <span class="o">=</span> <span class="mh">0x40</span>      <span class="cm">/*!&lt;  */</span>
+<span class="p">}</span> <span class="n">ES_DEVICE_TYPE</span><span class="p">;</span>
+
+<span class="c1">// Functions -------------------------------------------------------------------</span>
+<span class="cm">/**</span>
+<span class="cm"> * \b esDeviceOpen opens and initializes a device from the specified</span>
+<span class="cm"> * module handle.</span>
+<span class="cm"> * The opened device must be closed (\b esDeviceClose) when no longer needed.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[out]    outDevice       Opend, reday-to-use handle for the device</span>
+<span class="cm"> * @param[in]     inModule        Handle for the module</span>
+<span class="cm"> * @param[in]     inIndex         Index of the device device</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esDeviceOpen</span><span class="p">(</span><span class="n">esDeviceHandle</span> <span class="o">*</span><span class="n">outDevice</span><span class="p">,</span> <span class="n">esModuleHandle</span> <span class="n">inModule</span><span class="p">,</span> <span class="kt">int</span> <span class="n">inIndex</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esDeviceClose closes and cleans up a device opened by</span>
+<span class="cm"> * \b esDeviceOpen.</span>
+<span class="cm"> * The opened device must be closed by this function when no longer needed.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inDevice        Handle of the device for closing</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esDeviceClose</span><span class="p">(</span><span class="n">esDeviceHandle</span> <span class="n">inDevice</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esDeviceGetNum retrieves the number of the device associated</span>
+<span class="cm"> * with the specified module handle</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inModule        Handle of the module</span>
+<span class="cm"> * @param[out]    outNum          Number of the device</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esDeviceGetNum</span><span class="p">(</span><span class="n">esModuleHandle</span> <span class="n">inModule</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">outNum</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esDeviceGetID retrieves the ID of the device associated</span>
+<span class="cm"> * with the specified module handle</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inModule        Handle of the module</span>
+<span class="cm"> * @param[in]     inIndex         Index of the device</span>
+<span class="cm"> * @param[out]    outID           ID of the device</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esDeviceGetID</span><span class="p">(</span><span class="n">esModuleHandle</span> <span class="n">inModule</span><span class="p">,</span> <span class="kt">int</span> <span class="n">inIndex</span><span class="p">,</span> <span class="n">uint32</span> <span class="o">*</span><span class="n">outID</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esDeviceGetType retrieves the type of the device associated</span>
+<span class="cm"> * with the specified module handle</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inModule        Handle of the module</span>
+<span class="cm"> * @param[in]     inIndex         Index of the device</span>
+<span class="cm"> * @param[out]    outType         Type of the device</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esDeviceGetType</span><span class="p">(</span><span class="n">esModuleHandle</span> <span class="n">inModule</span><span class="p">,</span> <span class="kt">int</span> <span class="n">inIndex</span><span class="p">,</span> <span class="n">ES_DEVICE_TYPE</span> <span class="o">*</span><span class="n">outType</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esDeviceGetName copies the name of the device specified by an index into the buffer.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inModule        Handle of the module</span>
+<span class="cm"> * @param[in]     inIndex         Index of the capture device</span>
+<span class="cm"> * @param[inout]  ioBufSize       Size of the buffer (The function sets the length of the name copied into the buffer)</span>
+<span class="cm"> * @param[out]    outBuf          Buffer for storing the name of the device (Null terminated char string)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esDeviceGetName</span><span class="p">(</span><span class="n">esModuleHandle</span> <span class="n">inModule</span><span class="p">,</span> <span class="kt">int</span> <span class="n">inIndex</span><span class="p">,</span> <span class="kt">size_t</span> <span class="o">*</span><span class="n">ioBufSize</span><span class="p">,</span> <span class="kt">char</span> <span class="o">*</span><span class="n">outBuf</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esDeviceGetPowerState retrieves the power status of the device specified by the device handle.</span>
+<span class="cm"> * Depending of the device type, this function might no be supported.</span>
+<span class="cm"> * In such case, the function returns ES_NOT_SUPPORTED</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]   inDevice        Handle of the device</span>
+<span class="cm"> * @param[out]  outState        Power status of the device</span>
+<span class="cm"> * @return      Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esDeviceGetPowerState</span><span class="p">(</span><span class="n">esDeviceHandle</span> <span class="n">inDevice</span><span class="p">,</span> <span class="n">ES_POWER_STATE</span> <span class="o">*</span><span class="n">outState</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esDeviceSetPowerState sets the power status of the device specified by the device handle.</span>
+<span class="cm"> * Depending of the device type, this function might no be supported.</span>
+<span class="cm"> * In such case, the function returns ES_NOT_SUPPORTED</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]   inDevice        Handle of the device</span>
+<span class="cm"> * @param[in]   inState         Power status of the device</span>
+<span class="cm"> * @return      Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esDeviceSetPowerState</span><span class="p">(</span><span class="n">esDeviceHandle</span> <span class="n">inDevice</span><span class="p">,</span> <span class="n">ES_POWER_STATE</span> <span class="n">inState</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esDeviceReset resets the device specified by the device handle.</span>
+<span class="cm"> * Depending of the device type, this function might no be supported.</span>
+<span class="cm"> * In such case, the function returns ES_NOT_SUPPORTED</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]   inDevice        Handle of the device</span>
+<span class="cm"> * @return      Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esDeviceReset</span><span class="p">(</span><span class="n">esDeviceHandle</span> <span class="n">inDevice</span><span class="p">);</span>
+
+<span class="cp">#ifdef __cplusplus</span>
+<span class="p">}</span>
+<span class="cp">#endif</span>
+<span class="cp">#endif  </span><span class="c1">// E_SDK_DEVICE_H_</span>
+</pre></div>
+</div>
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="imx500/index.html" class="btn btn-neutral float-right" title="IMX500 Specific API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="index.html" class="btn btn-neutral" title="Device Control Interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2021-2019, Lucid Vision Labs.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../../',
+            VERSION:'1.2.28.0',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../../_static/jquery.js"></script>
+      <script type="text/javascript" src="../../_static/underscore.js"></script>
+      <script type="text/javascript" src="../../_static/doctools.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>

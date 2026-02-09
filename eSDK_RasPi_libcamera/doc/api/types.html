@@ -1,0 +1,666 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>e-SDK types &mdash; e-SDK Document 1.2.28.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="../genindex.html"/>
+        <link rel="search" title="Search" href="../search.html"/>
+    <link rel="top" title="e-SDK Document 1.2.28.0 documentation" href="../index.html"/>
+        <link rel="up" title="e-SDK API" href="index.html"/>
+        <link rel="next" title="Contact Information" href="../contact.html"/>
+        <link rel="prev" title="es_spi.h" href="spi/header.html"/> 
+
+  
+  <script src="../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../index.html" class="icon icon-home">
+          
+
+          <!--
+            
+            <img src="../_static/lucid-white.svg" class="logo" />
+          -->
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.2.28
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Welcome to e-SDK’s documentation!</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">e-SDK API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="sdk/index.html">eSDK common functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="module/index.html">Camera Module Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device/index.html">Device Control Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device/imx500/index.html">IMX500 Specific API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="i2c/index.html">I2C Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spi/index.html">SPI Bus Access Interface</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">e-SDK types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contact.html">Contact Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../revision.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">e-SDK Document</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="index.html">e-SDK API</a> &raquo;</li>
+        
+      <li>e-SDK types</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="e-sdk-types">
+<h1>e-SDK types<a class="headerlink" href="#e-sdk-types" title="Permalink to this headline">¶</a></h1>
+<p>e-SDK header files - type definitions </p>
+<p><dl class="simple">
+<dt><strong>Version</strong></dt><dd><p>1.0.0 </p>
+</dd>
+</dl>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-defines">Defines</p>
+<dl class="cpp macro">
+<dt id="c.UNUSED">
+<span class="target" id="es__types_8h_1a86d500a34c624c2cae56bc25a31b12f3"></span><code class="sig-name descname"><span class="pre">UNUSED</span></code><span class="sig-paren">(</span><em><span class="pre">x</span></em><span class="sig-paren">)</span><a class="headerlink" href="#c.UNUSED" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt id="c.ES_API">
+<span class="target" id="es__types_8h_1a4e842ac03ce676452116c77b6f6a1207"></span><code class="sig-name descname"><span class="pre">ES_API</span></code><a class="headerlink" href="#c.ES_API" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-typedefs">Typedefs</p>
+<dl class="cpp type">
+<dt id="_CPPv44int8">
+<span id="_CPPv34int8"></span><span id="_CPPv24int8"></span><span id="int8"></span><span class="target" id="es__types_8h_1aa79c2d3de4fcd200458c406f40b2ae64"></span><em class="property"><span class="pre">typedef</span> </em><span class="pre">int8_t</span> <code class="sig-name descname"><span class="pre">int8</span></code><a class="headerlink" href="#_CPPv44int8" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt id="_CPPv45uint8">
+<span id="_CPPv35uint8"></span><span id="_CPPv25uint8"></span><span id="uint8"></span><span class="target" id="es__types_8h_1a33a5e996e7a90acefb8b1c0bea47e365"></span><em class="property"><span class="pre">typedef</span> </em><span class="pre">uint8_t</span> <code class="sig-name descname"><span class="pre">uint8</span></code><a class="headerlink" href="#_CPPv45uint8" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt id="_CPPv45int16">
+<span id="_CPPv35int16"></span><span id="_CPPv25int16"></span><span id="int16"></span><span class="target" id="es__types_8h_1a4355d16fcf9f644c9ac84293f0b1801f"></span><em class="property"><span class="pre">typedef</span> </em><span class="pre">short</span> <code class="sig-name descname"><span class="pre">int16</span></code><a class="headerlink" href="#_CPPv45int16" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt id="_CPPv46uint16">
+<span id="_CPPv36uint16"></span><span id="_CPPv26uint16"></span><span id="uint16"></span><span class="target" id="es__types_8h_1a05f6b0ae8f6a6e135b0e290c25fe0e4e"></span><em class="property"><span class="pre">typedef</span> </em><span class="pre">unsigned</span> <span class="pre">short</span> <code class="sig-name descname"><span class="pre">uint16</span></code><a class="headerlink" href="#_CPPv46uint16" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt id="_CPPv45int32">
+<span id="_CPPv35int32"></span><span id="_CPPv25int32"></span><span id="int32"></span><span class="target" id="es__types_8h_1a56f1a81c92849566ae864511088eb7e8"></span><em class="property"><span class="pre">typedef</span> </em><span class="pre">int</span> <code class="sig-name descname"><span class="pre">int32</span></code><a class="headerlink" href="#_CPPv45int32" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt id="_CPPv46uint32">
+<span id="_CPPv36uint32"></span><span id="_CPPv26uint32"></span><span id="uint32"></span><span class="target" id="es__types_8h_1a1134b580f8da4de94ca6b1de4d37975e"></span><em class="property"><span class="pre">typedef</span> </em><span class="pre">unsigned</span> <span class="pre">int</span> <code class="sig-name descname"><span class="pre">uint32</span></code><a class="headerlink" href="#_CPPv46uint32" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt id="_CPPv45int64">
+<span id="_CPPv35int64"></span><span id="_CPPv25int64"></span><span id="int64"></span><span class="target" id="es__types_8h_1aecfc3c54bd29ad5964e1c1c3ccbf89df"></span><em class="property"><span class="pre">typedef</span> </em><span class="pre">long</span> <span class="pre">long</span> <code class="sig-name descname"><span class="pre">int64</span></code><a class="headerlink" href="#_CPPv45int64" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt id="_CPPv46uint64">
+<span id="_CPPv36uint64"></span><span id="_CPPv26uint64"></span><span id="uint64"></span><span class="target" id="es__types_8h_1a29940ae63ec06c9998bba873e25407ad"></span><em class="property"><span class="pre">typedef</span> </em><span class="pre">unsigned</span> <span class="pre">long</span> <span class="pre">long</span> <code class="sig-name descname"><span class="pre">uint64</span></code><a class="headerlink" href="#_CPPv46uint64" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp type">
+<dt id="_CPPv414esModuleHandle">
+<span id="_CPPv314esModuleHandle"></span><span id="_CPPv214esModuleHandle"></span><span id="esModuleHandle"></span><span class="target" id="es__types_8h_1a2bc886ea5b43d2a12d0305a9bc9fbad4"></span><em class="property"><span class="pre">typedef</span> </em><em class="property"><span class="pre">const</span></em> <span class="pre">void</span> <span class="pre">*</span><code class="sig-name descname"><span class="pre">esModuleHandle</span></code><a class="headerlink" href="#_CPPv414esModuleHandle" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
+<dl class="cpp enum">
+<dt id="_CPPv412ES_API_ERROR">
+<span id="_CPPv312ES_API_ERROR"></span><span id="_CPPv212ES_API_ERROR"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347"></span><em class="property"><span class="pre">enum</span> </em><code class="sig-name descname"><span class="pre">ES_API_ERROR</span></code><a class="headerlink" href="#_CPPv412ES_API_ERROR" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR10ES_SUCCESSE">
+<span id="_CPPv3N12ES_API_ERROR10ES_SUCCESSE"></span><span id="_CPPv2N12ES_API_ERROR10ES_SUCCESSE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347aa20fceec73b7db9f3fa939c9d082c7f5"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_SUCCESS</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR10ES_SUCCESSE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR11ES_OS_ERRORE">
+<span id="_CPPv3N12ES_API_ERROR11ES_OS_ERRORE"></span><span id="_CPPv2N12ES_API_ERROR11ES_OS_ERRORE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347a8a441234b2b27c48fdbfb33781617abd"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_OS_ERROR</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR11ES_OS_ERRORE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR15ES_DEVICE_ERRORE">
+<span id="_CPPv3N12ES_API_ERROR15ES_DEVICE_ERRORE"></span><span id="_CPPv2N12ES_API_ERROR15ES_DEVICE_ERRORE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347a25232c2e44a3af662c7371164af72e80"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_DEVICE_ERROR</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR15ES_DEVICE_ERRORE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR16ES_NOT_SUPPORTEDE">
+<span id="_CPPv3N12ES_API_ERROR16ES_NOT_SUPPORTEDE"></span><span id="_CPPv2N12ES_API_ERROR16ES_NOT_SUPPORTEDE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347ade076fc24d4184e93332e76e988b52c7"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_NOT_SUPPORTED</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR16ES_NOT_SUPPORTEDE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR18ES_NO_MEMORY_ERRORE">
+<span id="_CPPv3N12ES_API_ERROR18ES_NO_MEMORY_ERRORE"></span><span id="_CPPv2N12ES_API_ERROR18ES_NO_MEMORY_ERRORE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347a16814cbb2e9158663ccf47b7a54e39b4"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_NO_MEMORY_ERROR</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR18ES_NO_MEMORY_ERRORE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR22ES_INVALID_PARAM_ERRORE">
+<span id="_CPPv3N12ES_API_ERROR22ES_INVALID_PARAM_ERRORE"></span><span id="_CPPv2N12ES_API_ERROR22ES_INVALID_PARAM_ERRORE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347a14e8d314d5f518be78d19df40d934cde"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_INVALID_PARAM_ERROR</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR22ES_INVALID_PARAM_ERRORE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR21ES_INVALID_CALL_ERRORE">
+<span id="_CPPv3N12ES_API_ERROR21ES_INVALID_CALL_ERRORE"></span><span id="_CPPv2N12ES_API_ERROR21ES_INVALID_CALL_ERRORE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347a1a05e19a41d43cf1e28c0f81881ec7ec"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_INVALID_CALL_ERROR</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR21ES_INVALID_CALL_ERRORE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR17ES_INTERNAL_ERRORE">
+<span id="_CPPv3N12ES_API_ERROR17ES_INTERNAL_ERRORE"></span><span id="_CPPv2N12ES_API_ERROR17ES_INTERNAL_ERRORE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347abac964ccd777731f7c1f847b7a5f9960"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_INTERNAL_ERROR</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR17ES_INTERNAL_ERRORE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR16ES_TIMEOUT_ERRORE">
+<span id="_CPPv3N12ES_API_ERROR16ES_TIMEOUT_ERRORE"></span><span id="_CPPv2N12ES_API_ERROR16ES_TIMEOUT_ERRORE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347abad2421502818e7a1ba99cd902410e83"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_TIMEOUT_ERROR</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR16ES_TIMEOUT_ERRORE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR28ES_SDK_NOT_INITIALIZED_ERRORE">
+<span id="_CPPv3N12ES_API_ERROR28ES_SDK_NOT_INITIALIZED_ERRORE"></span><span id="_CPPv2N12ES_API_ERROR28ES_SDK_NOT_INITIALIZED_ERRORE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347abbcee3cfb6443283f87a835d4ec49b50"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_SDK_NOT_INITIALIZED_ERROR</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR28ES_SDK_NOT_INITIALIZED_ERRORE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR13ES_API_RESULTE">
+<span id="_CPPv3N12ES_API_ERROR13ES_API_RESULTE"></span><span id="_CPPv2N12ES_API_ERROR13ES_API_RESULTE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347abb0ed7fcb3b817d2f7a848d693a3e63b"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_API_RESULT</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR13ES_API_RESULTE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR31ES_RESULT_HANDLE_ALREADY_OPENEDE">
+<span id="_CPPv3N12ES_API_ERROR31ES_RESULT_HANDLE_ALREADY_OPENEDE"></span><span id="_CPPv2N12ES_API_ERROR31ES_RESULT_HANDLE_ALREADY_OPENEDE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347a25c449971a509ff69aa6d2d9879d0b13"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_RESULT_HANDLE_ALREADY_OPENED</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR31ES_RESULT_HANDLE_ALREADY_OPENEDE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR24ES_RESULT_BUFFER_OVERRUNE">
+<span id="_CPPv3N12ES_API_ERROR24ES_RESULT_BUFFER_OVERRUNE"></span><span id="_CPPv2N12ES_API_ERROR24ES_RESULT_BUFFER_OVERRUNE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347a06683ae59a5ed6270965fe4be6666edc"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_RESULT_BUFFER_OVERRUN</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR24ES_RESULT_BUFFER_OVERRUNE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR42ES_RESULT_CAPTURE_FRAME_DATA_INCONSISTENCYE">
+<span id="_CPPv3N12ES_API_ERROR42ES_RESULT_CAPTURE_FRAME_DATA_INCONSISTENCYE"></span><span id="_CPPv2N12ES_API_ERROR42ES_RESULT_CAPTURE_FRAME_DATA_INCONSISTENCYE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347a575a21de47064af217be3c43576df9ee"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_RESULT_CAPTURE_FRAME_DATA_INCONSISTENCY</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR42ES_RESULT_CAPTURE_FRAME_DATA_INCONSISTENCYE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N12ES_API_ERROR35ES_RESULT_HAL_I2C_INTERFACE_INVALIDE">
+<span id="_CPPv3N12ES_API_ERROR35ES_RESULT_HAL_I2C_INTERFACE_INVALIDE"></span><span id="_CPPv2N12ES_API_ERROR35ES_RESULT_HAL_I2C_INTERFACE_INVALIDE"></span><span class="target" id="es__types_8h_1ad2589c210b13ce2570c7874dfd1da347a7dde58527fc135db3a0dd1dde75c22fa"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_RESULT_HAL_I2C_INTERFACE_INVALID</span></code><a class="headerlink" href="#_CPPv4N12ES_API_ERROR35ES_RESULT_HAL_I2C_INTERFACE_INVALIDE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt id="_CPPv413ES_PARAM_TYPE">
+<span id="_CPPv313ES_PARAM_TYPE"></span><span id="_CPPv213ES_PARAM_TYPE"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165b"></span><em class="property"><span class="pre">enum</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE</span></code><a class="headerlink" href="#_CPPv413ES_PARAM_TYPE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE21ES_PARAM_TYPE_UNKNOWNE">
+<span id="_CPPv3N13ES_PARAM_TYPE21ES_PARAM_TYPE_UNKNOWNE"></span><span id="_CPPv2N13ES_PARAM_TYPE21ES_PARAM_TYPE_UNKNOWNE"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165baef2adcbbd54384a6c228aae2458d6bbe"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_UNKNOWN</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE21ES_PARAM_TYPE_UNKNOWNE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE18ES_PARAM_TYPE_BOOLE">
+<span id="_CPPv3N13ES_PARAM_TYPE18ES_PARAM_TYPE_BOOLE"></span><span id="_CPPv2N13ES_PARAM_TYPE18ES_PARAM_TYPE_BOOLE"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165ba2e3106080f98e4c31ea4fdf69b3ddf72"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_BOOL</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE18ES_PARAM_TYPE_BOOLE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE18ES_PARAM_TYPE_INT8E">
+<span id="_CPPv3N13ES_PARAM_TYPE18ES_PARAM_TYPE_INT8E"></span><span id="_CPPv2N13ES_PARAM_TYPE18ES_PARAM_TYPE_INT8E"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165bad880d041d113e319af05cdd7861b8264"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_INT8</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE18ES_PARAM_TYPE_INT8E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE19ES_PARAM_TYPE_UINT8E">
+<span id="_CPPv3N13ES_PARAM_TYPE19ES_PARAM_TYPE_UINT8E"></span><span id="_CPPv2N13ES_PARAM_TYPE19ES_PARAM_TYPE_UINT8E"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165baaf487cd8938773ed5d4084c4d00c2dbe"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_UINT8</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE19ES_PARAM_TYPE_UINT8E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT16E">
+<span id="_CPPv3N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT16E"></span><span id="_CPPv2N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT16E"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165ba06ca470d1d0312b89a53a198d591fde7"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_INT16</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT16E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT16E">
+<span id="_CPPv3N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT16E"></span><span id="_CPPv2N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT16E"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165ba396e9ddf681cf823d80e51f544996675"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_UINT16</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT16E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT32E">
+<span id="_CPPv3N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT32E"></span><span id="_CPPv2N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT32E"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165bae7e04e0caf6038f204c373d72caf3291"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_INT32</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT32E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT32E">
+<span id="_CPPv3N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT32E"></span><span id="_CPPv2N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT32E"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165ba01589fc57e88c49b6dd4d2b723074a61"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_UINT32</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT32E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT64E">
+<span id="_CPPv3N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT64E"></span><span id="_CPPv2N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT64E"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165ba85456a6c5e3fc551ed6df7f04c23d119"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_INT64</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE19ES_PARAM_TYPE_INT64E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT64E">
+<span id="_CPPv3N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT64E"></span><span id="_CPPv2N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT64E"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165ba09565fdb3cb737c594229518c6c2d228"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_UINT64</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE20ES_PARAM_TYPE_UINT64E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE19ES_PARAM_TYPE_FLOATE">
+<span id="_CPPv3N13ES_PARAM_TYPE19ES_PARAM_TYPE_FLOATE"></span><span id="_CPPv2N13ES_PARAM_TYPE19ES_PARAM_TYPE_FLOATE"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165ba822a2aef5a2d9202a7d9bcf39c27996c"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_FLOAT</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE19ES_PARAM_TYPE_FLOATE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE20ES_PARAM_TYPE_DOUBLEE">
+<span id="_CPPv3N13ES_PARAM_TYPE20ES_PARAM_TYPE_DOUBLEE"></span><span id="_CPPv2N13ES_PARAM_TYPE20ES_PARAM_TYPE_DOUBLEE"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165bad2c651c396e3edfe3f6018469d262e60"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_DOUBLE</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE20ES_PARAM_TYPE_DOUBLEE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE17ES_PARAM_TYPE_POSE">
+<span id="_CPPv3N13ES_PARAM_TYPE17ES_PARAM_TYPE_POSE"></span><span id="_CPPv2N13ES_PARAM_TYPE17ES_PARAM_TYPE_POSE"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165ba3741af93c9f9679d9a204559f1f7f6e6"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_POS</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE17ES_PARAM_TYPE_POSE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE17ES_PARAM_TYPE_ROIE">
+<span id="_CPPv3N13ES_PARAM_TYPE17ES_PARAM_TYPE_ROIE"></span><span id="_CPPv2N13ES_PARAM_TYPE17ES_PARAM_TYPE_ROIE"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165baa89e64ed5b0663a3fa3d56b550f19794"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_ROI</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE17ES_PARAM_TYPE_ROIE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N13ES_PARAM_TYPE18ES_PARAM_TYPE_DATAE">
+<span id="_CPPv3N13ES_PARAM_TYPE18ES_PARAM_TYPE_DATAE"></span><span id="_CPPv2N13ES_PARAM_TYPE18ES_PARAM_TYPE_DATAE"></span><span class="target" id="es__types_8h_1aee06543f814994c5c7ae37f0eef8165ba2de14c53efbb2b823fa64ddd5d89e48e"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PARAM_TYPE_DATA</span></code><a class="headerlink" href="#_CPPv4N13ES_PARAM_TYPE18ES_PARAM_TYPE_DATAE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt id="_CPPv414ES_POWER_STATE">
+<span id="_CPPv314ES_POWER_STATE"></span><span id="_CPPv214ES_POWER_STATE"></span><span class="target" id="es__types_8h_1a40ba4b67f2fd542f0c08a3bdde21b75c"></span><em class="property"><span class="pre">enum</span> </em><code class="sig-name descname"><span class="pre">ES_POWER_STATE</span></code><a class="headerlink" href="#_CPPv414ES_POWER_STATE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>This enum represents the power status of modules or devices </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_POWER_STATE16ES_POWER_UNKNOWNE">
+<span id="_CPPv3N14ES_POWER_STATE16ES_POWER_UNKNOWNE"></span><span id="_CPPv2N14ES_POWER_STATE16ES_POWER_UNKNOWNE"></span><span class="target" id="es__types_8h_1a40ba4b67f2fd542f0c08a3bdde21b75ca2113875d1721738a9193f5e3ac5d7ab1"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_POWER_UNKNOWN</span></code><a class="headerlink" href="#_CPPv4N14ES_POWER_STATE16ES_POWER_UNKNOWNE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>When the power state is unknown </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_POWER_STATE12ES_POWER_OFFE">
+<span id="_CPPv3N14ES_POWER_STATE12ES_POWER_OFFE"></span><span id="_CPPv2N14ES_POWER_STATE12ES_POWER_OFFE"></span><span class="target" id="es__types_8h_1a40ba4b67f2fd542f0c08a3bdde21b75cabb21ccd8befe25ee6d0ca2a9fe7dca7a"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_POWER_OFF</span></code><a class="headerlink" href="#_CPPv4N14ES_POWER_STATE12ES_POWER_OFFE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Power is off </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_POWER_STATE11ES_POWER_ONE">
+<span id="_CPPv3N14ES_POWER_STATE11ES_POWER_ONE"></span><span id="_CPPv2N14ES_POWER_STATE11ES_POWER_ONE"></span><span class="target" id="es__types_8h_1a40ba4b67f2fd542f0c08a3bdde21b75ca7d8ea19d7eacf1160eeb78e53e05b917"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_POWER_ON</span></code><a class="headerlink" href="#_CPPv4N14ES_POWER_STATE11ES_POWER_ONE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Power is on </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_POWER_STATE13ES_SLEEP_MODEE">
+<span id="_CPPv3N14ES_POWER_STATE13ES_SLEEP_MODEE"></span><span id="_CPPv2N14ES_POWER_STATE13ES_SLEEP_MODEE"></span><span class="target" id="es__types_8h_1a40ba4b67f2fd542f0c08a3bdde21b75ca02a8a2ae8e41de7401fbc1cd4ce0b3a5"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_SLEEP_MODE</span></code><a class="headerlink" href="#_CPPv4N14ES_POWER_STATE13ES_SLEEP_MODEE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Sleep mode </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt id="_CPPv411esParamData">
+<span id="_CPPv311esParamData"></span><span id="_CPPv211esParamData"></span><span id="esParamData"></span><span class="target" id="structes_param_data"></span><em class="property"><span class="pre">struct</span> </em><code class="sig-name descname"><span class="pre">esParamData</span></code><a class="headerlink" href="#_CPPv411esParamData" title="Permalink to this definition">¶</a><br /></dt>
+<dd><em>#include &lt;es_types.h&gt;</em><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt id="_CPPv4N11esParamData4sizeE">
+<span id="_CPPv3N11esParamData4sizeE"></span><span id="_CPPv2N11esParamData4sizeE"></span><span id="esParamData::size__s"></span><span class="target" id="structes_param_data_1a854352f53b148adc24983a58a1866d66"></span><span class="pre">size_t</span> <code class="sig-name descname"><span class="pre">size</span></code><a class="headerlink" href="#_CPPv4N11esParamData4sizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N11esParamData3ptrE">
+<span id="_CPPv3N11esParamData3ptrE"></span><span id="_CPPv2N11esParamData3ptrE"></span><span id="esParamData::ptr__voidP"></span><span class="target" id="structes_param_data_1add9af9569af79ec26dd741fb226b38ba"></span><span class="pre">void</span> <span class="pre">*</span><code class="sig-name descname"><span class="pre">ptr</span></code><a class="headerlink" href="#_CPPv4N11esParamData3ptrE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt id="_CPPv410esParamPos">
+<span id="_CPPv310esParamPos"></span><span id="_CPPv210esParamPos"></span><span id="esParamPos"></span><span class="target" id="structes_param_pos"></span><em class="property"><span class="pre">struct</span> </em><code class="sig-name descname"><span class="pre">esParamPos</span></code><a class="headerlink" href="#_CPPv410esParamPos" title="Permalink to this definition">¶</a><br /></dt>
+<dd><em>#include &lt;es_types.h&gt;</em><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt id="_CPPv4N10esParamPos1xE">
+<span id="_CPPv3N10esParamPos1xE"></span><span id="_CPPv2N10esParamPos1xE"></span><span id="esParamPos::x__uint32"></span><span class="target" id="structes_param_pos_1a55d1b42282f6c971b82100ad15c138ba"></span><a class="reference internal" href="#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <code class="sig-name descname"><span class="pre">x</span></code><a class="headerlink" href="#_CPPv4N10esParamPos1xE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N10esParamPos1yE">
+<span id="_CPPv3N10esParamPos1yE"></span><span id="_CPPv2N10esParamPos1yE"></span><span id="esParamPos::y__uint32"></span><span class="target" id="structes_param_pos_1a4e925da0b4f619785e9723da78a42540"></span><a class="reference internal" href="#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <code class="sig-name descname"><span class="pre">y</span></code><a class="headerlink" href="#_CPPv4N10esParamPos1yE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt id="_CPPv410esParamROI">
+<span id="_CPPv310esParamROI"></span><span id="_CPPv210esParamROI"></span><span id="esParamROI"></span><span class="target" id="structes_param_r_o_i"></span><em class="property"><span class="pre">struct</span> </em><code class="sig-name descname"><span class="pre">esParamROI</span></code><a class="headerlink" href="#_CPPv410esParamROI" title="Permalink to this definition">¶</a><br /></dt>
+<dd><em>#include &lt;es_types.h&gt;</em><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt id="_CPPv4N10esParamROI1xE">
+<span id="_CPPv3N10esParamROI1xE"></span><span id="_CPPv2N10esParamROI1xE"></span><span id="esParamROI::x__uint32"></span><span class="target" id="structes_param_r_o_i_1a55d1b42282f6c971b82100ad15c138ba"></span><a class="reference internal" href="#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <code class="sig-name descname"><span class="pre">x</span></code><a class="headerlink" href="#_CPPv4N10esParamROI1xE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N10esParamROI1yE">
+<span id="_CPPv3N10esParamROI1yE"></span><span id="_CPPv2N10esParamROI1yE"></span><span id="esParamROI::y__uint32"></span><span class="target" id="structes_param_r_o_i_1a4e925da0b4f619785e9723da78a42540"></span><a class="reference internal" href="#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <code class="sig-name descname"><span class="pre">y</span></code><a class="headerlink" href="#_CPPv4N10esParamROI1yE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N10esParamROI1wE">
+<span id="_CPPv3N10esParamROI1wE"></span><span id="_CPPv2N10esParamROI1wE"></span><span id="esParamROI::w__uint32"></span><span class="target" id="structes_param_r_o_i_1a3ec34243e2b720a44a16e99740fe4206"></span><a class="reference internal" href="#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <code class="sig-name descname"><span class="pre">w</span></code><a class="headerlink" href="#_CPPv4N10esParamROI1wE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N10esParamROI1hE">
+<span id="_CPPv3N10esParamROI1hE"></span><span id="_CPPv2N10esParamROI1hE"></span><span id="esParamROI::h__uint32"></span><span class="target" id="structes_param_r_o_i_1a6e5013a4d7718f9419988d2d8749a21d"></span><a class="reference internal" href="#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <code class="sig-name descname"><span class="pre">h</span></code><a class="headerlink" href="#_CPPv4N10esParamROI1hE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt id="_CPPv47esParam">
+<span id="_CPPv37esParam"></span><span id="_CPPv27esParam"></span><span id="esParam"></span><span class="target" id="structes_param"></span><em class="property"><span class="pre">struct</span> </em><code class="sig-name descname"><span class="pre">esParam</span></code><a class="headerlink" href="#_CPPv47esParam" title="Permalink to this definition">¶</a><br /></dt>
+<dd><em>#include &lt;es_types.h&gt;</em><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam4typeE">
+<span id="_CPPv3N7esParam4typeE"></span><span id="_CPPv2N7esParam4typeE"></span><span id="esParam::type__i"></span><span class="target" id="structes_param_1ac765329451135abec74c45e1897abf26"></span><span class="pre">int</span> <code class="sig-name descname"><span class="pre">type</span></code><a class="headerlink" href="#_CPPv4N7esParam4typeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam6u_boolE">
+<span id="_CPPv3N7esParam6u_boolE"></span><span id="_CPPv2N7esParam6u_boolE"></span><span id="esParam::u_bool__b"></span><span class="target" id="structes_param_1af4eb77aea0ab078bf84f588a7a5a06e1"></span><span class="pre">bool</span> <code class="sig-name descname"><span class="pre">u_bool</span></code><a class="headerlink" href="#_CPPv4N7esParam6u_boolE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam6u_int8E">
+<span id="_CPPv3N7esParam6u_int8E"></span><span id="_CPPv2N7esParam6u_int8E"></span><span id="esParam::u_int8__int8"></span><span class="target" id="structes_param_1a38e0089f003ef5278b83a9992ed5be08"></span><a class="reference internal" href="#_CPPv44int8" title="int8"><span class="pre">int8</span></a> <code class="sig-name descname"><span class="pre">u_int8</span></code><a class="headerlink" href="#_CPPv4N7esParam6u_int8E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam7u_uint8E">
+<span id="_CPPv3N7esParam7u_uint8E"></span><span id="_CPPv2N7esParam7u_uint8E"></span><span id="esParam::u_uint8__uint8"></span><span class="target" id="structes_param_1a7ca9dfce316067096da878155d04b954"></span><a class="reference internal" href="#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <code class="sig-name descname"><span class="pre">u_uint8</span></code><a class="headerlink" href="#_CPPv4N7esParam7u_uint8E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam7u_int16E">
+<span id="_CPPv3N7esParam7u_int16E"></span><span id="_CPPv2N7esParam7u_int16E"></span><span id="esParam::u_int16__int16"></span><span class="target" id="structes_param_1a00a4f342bf46b6b3ae1c1e23e824f411"></span><a class="reference internal" href="#_CPPv45int16" title="int16"><span class="pre">int16</span></a> <code class="sig-name descname"><span class="pre">u_int16</span></code><a class="headerlink" href="#_CPPv4N7esParam7u_int16E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam8u_uint16E">
+<span id="_CPPv3N7esParam8u_uint16E"></span><span id="_CPPv2N7esParam8u_uint16E"></span><span id="esParam::u_uint16__uint16"></span><span class="target" id="structes_param_1a8f0a7547d4c50296ed29b26a266554af"></span><a class="reference internal" href="#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <code class="sig-name descname"><span class="pre">u_uint16</span></code><a class="headerlink" href="#_CPPv4N7esParam8u_uint16E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam7u_int32E">
+<span id="_CPPv3N7esParam7u_int32E"></span><span id="_CPPv2N7esParam7u_int32E"></span><span id="esParam::u_int32__int32"></span><span class="target" id="structes_param_1a8fe93151aff66d56396da1ffcfe3f61a"></span><a class="reference internal" href="#_CPPv45int32" title="int32"><span class="pre">int32</span></a> <code class="sig-name descname"><span class="pre">u_int32</span></code><a class="headerlink" href="#_CPPv4N7esParam7u_int32E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam8u_uint32E">
+<span id="_CPPv3N7esParam8u_uint32E"></span><span id="_CPPv2N7esParam8u_uint32E"></span><span id="esParam::u_uint32__uint32"></span><span class="target" id="structes_param_1a1894a55be55b0a9280f6319065a3a9cb"></span><a class="reference internal" href="#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <code class="sig-name descname"><span class="pre">u_uint32</span></code><a class="headerlink" href="#_CPPv4N7esParam8u_uint32E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam7u_int64E">
+<span id="_CPPv3N7esParam7u_int64E"></span><span id="_CPPv2N7esParam7u_int64E"></span><span id="esParam::u_int64__int64"></span><span class="target" id="structes_param_1a9f9c9335d5b0450f2426eed8312b243b"></span><a class="reference internal" href="#_CPPv45int64" title="int64"><span class="pre">int64</span></a> <code class="sig-name descname"><span class="pre">u_int64</span></code><a class="headerlink" href="#_CPPv4N7esParam7u_int64E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam8u_uint64E">
+<span id="_CPPv3N7esParam8u_uint64E"></span><span id="_CPPv2N7esParam8u_uint64E"></span><span id="esParam::u_uint64__uint64"></span><span class="target" id="structes_param_1ac36e6fee9450f1699552e53cbc45b09d"></span><a class="reference internal" href="#_CPPv46uint64" title="uint64"><span class="pre">uint64</span></a> <code class="sig-name descname"><span class="pre">u_uint64</span></code><a class="headerlink" href="#_CPPv4N7esParam8u_uint64E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam7u_floatE">
+<span id="_CPPv3N7esParam7u_floatE"></span><span id="_CPPv2N7esParam7u_floatE"></span><span id="esParam::u_float__float"></span><span class="target" id="structes_param_1afe11703b84754831a323fdf6b54ae655"></span><span class="pre">float</span> <code class="sig-name descname"><span class="pre">u_float</span></code><a class="headerlink" href="#_CPPv4N7esParam7u_floatE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam8u_doubleE">
+<span id="_CPPv3N7esParam8u_doubleE"></span><span id="_CPPv2N7esParam8u_doubleE"></span><span id="esParam::u_double__double"></span><span class="target" id="structes_param_1a6eb6bea4dc635955219923575663d221"></span><span class="pre">double</span> <code class="sig-name descname"><span class="pre">u_double</span></code><a class="headerlink" href="#_CPPv4N7esParam8u_doubleE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam5u_posE">
+<span id="_CPPv3N7esParam5u_posE"></span><span id="_CPPv2N7esParam5u_posE"></span><span id="esParam::u_pos__esParamPos"></span><span class="target" id="structes_param_1a5a76cc45b61049f787784f3727d2c34a"></span><a class="reference internal" href="#_CPPv410esParamPos" title="esParamPos"><span class="pre">esParamPos</span></a> <code class="sig-name descname"><span class="pre">u_pos</span></code><a class="headerlink" href="#_CPPv4N7esParam5u_posE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam5u_roiE">
+<span id="_CPPv3N7esParam5u_roiE"></span><span id="_CPPv2N7esParam5u_roiE"></span><span id="esParam::u_roi__esParamROI"></span><span class="target" id="structes_param_1ac0d77dfb79ee4f468fa5ca78aa776023"></span><a class="reference internal" href="#_CPPv410esParamROI" title="esParamROI"><span class="pre">esParamROI</span></a> <code class="sig-name descname"><span class="pre">u_roi</span></code><a class="headerlink" href="#_CPPv4N7esParam5u_roiE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParam6u_dataE">
+<span id="_CPPv3N7esParam6u_dataE"></span><span id="_CPPv2N7esParam6u_dataE"></span><span id="esParam::u_data__esParamData"></span><span class="target" id="structes_param_1a02580027b50c2ba6287f72ca0b847d27"></span><a class="reference internal" href="#_CPPv411esParamData" title="esParamData"><span class="pre">esParamData</span></a> <code class="sig-name descname"><span class="pre">u_data</span></code><a class="headerlink" href="#_CPPv4N7esParam6u_dataE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N7esParamUt1_3E">
+<span id="_CPPv3N7esParamUt1_3E"></span><span class="target" id="structes_param_1ac8277dba4ee4e9ab200838046c7d90da"></span><em class="property"><span class="pre">union</span></em> <a class="reference internal" href="#_CPPv47esParam" title="esParam"><span class="pre">esParam</span></a><span class="pre">::</span><strong><span class="pre">[anonymous]</span></strong> <strong><span class="pre">[anonymous]</span></strong><a class="headerlink" href="#_CPPv4N7esParamUt1_3E" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="../contact.html" class="btn btn-neutral float-right" title="Contact Information" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="spi/header.html" class="btn btn-neutral" title="es_spi.h" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2021-2019, Lucid Vision Labs.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../',
+            VERSION:'1.2.28.0',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../_static/jquery.js"></script>
+      <script type="text/javascript" src="../_static/underscore.js"></script>
+      <script type="text/javascript" src="../_static/doctools.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>

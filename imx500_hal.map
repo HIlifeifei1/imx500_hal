@@ -1,0 +1,14 @@
+{
+  global:
+    extern "C++" {
+      Imx500Hal::Imx500Hal*;
+      Imx500Hal::?Imx500Hal*;
+      Imx500Hal::Load*;
+      Imx500Hal::Reload*;
+      Imx500Hal::Set*;
+      Imx500Hal::Get*;
+      Imx500Hal::GetInstance*;
+    };
+  local:
+    *;
+};

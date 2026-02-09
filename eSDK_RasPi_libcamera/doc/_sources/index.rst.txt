@@ -1,0 +1,55 @@
+================================================================================
+Welcome to e-SDK's documentation!
+================================================================================
+
+e-SDK gives you easy and consistent APIs to directly access various features of an image sensor on a camera module.
+The key things of e-SDK can be summarize as follows.
+
+* C language interface
+* Enables user to control all features of IMX500 with the simple API as much as possible
+
+The internal block diagram of the SDK:
+
+.. image:: images/CoreSDK.png
+  :scale: 60%
+
++-----------------------------------+------------------------------------------------------------+
+| :doc:`api/sdk/index`              | To initialize/Dispose eSDK                                 |
++-----------------------------------+------------------------------------------------------------+
+| :doc:`api/module/index`           | To open/close a target module and get module handle        |
++-----------------------------------+------------------------------------------------------------+
+| :doc:`api/device/index`           | To control and access sensor specific functions            |
++-----------------------------------+------------------------------------------------------------+
+| :doc:`api/device/imx500/index`    | To control and access IMX500 specific functions            |
++-----------------------------------+------------------------------------------------------------+
+| :doc:`api/i2c/index`              | To send and recieve data through a I2C interface           |
++-----------------------------------+------------------------------------------------------------+
+| :doc:`api/spi/index`              | To send and recieve data through a SPI interface           |
++-----------------------------------+------------------------------------------------------------+
+
+
+Contents
+========================================
+
+.. toctree::
+  :titlesonly:
+  :maxdepth: 2
+
+  self
+  api/index
+  contact
+  revision
+
+
+Examples
+========================================
+
+ToDo prepare examples...
+
+
+Indices and tables
+========================================
+
+* :ref:`genindex`
+* :ref:`modindex`
+* :ref:`search`

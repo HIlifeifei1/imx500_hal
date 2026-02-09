@@ -1,0 +1,643 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Camera Module Interface &mdash; e-SDK Document 1.2.28.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="../../genindex.html"/>
+        <link rel="search" title="Search" href="../../search.html"/>
+    <link rel="top" title="e-SDK Document 1.2.28.0 documentation" href="../../index.html"/>
+        <link rel="up" title="e-SDK API" href="../index.html"/>
+        <link rel="next" title="es_module.h" href="header.html"/>
+        <link rel="prev" title="esdk.h" href="../sdk/header.html"/> 
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home">
+          
+
+          <!--
+            
+            <img src="../../_static/lucid-white.svg" class="logo" />
+          -->
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.2.28
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome to e-SDK’s documentation!</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">e-SDK API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../sdk/index.html">eSDK common functions</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Camera Module Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="header.html">es_module.h</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../device/index.html">Device Control Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/imx500/index.html">IMX500 Specific API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../i2c/index.html">I2C Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spi/index.html">SPI Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../types.html">e-SDK types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contact.html">Contact Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../revision.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">e-SDK Document</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">e-SDK API</a> &raquo;</li>
+        
+      <li>Camera Module Interface</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="camera-module-interface">
+<h1>Camera Module Interface<a class="headerlink" href="#camera-module-interface" title="Permalink to this headline">¶</a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="header.html">es_module.h</a></li>
+</ul>
+</div>
+<p>Camera Module related functions (Camera Module Interface) </p>
+<p><dl class="simple">
+<dt><strong>Version</strong></dt><dd><p>1.0.0 </p>
+</dd>
+</dl>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
+<dl class="cpp enum">
+<dt id="_CPPv414ES_MODULE_TYPE">
+<span id="_CPPv314ES_MODULE_TYPE"></span><span id="_CPPv214ES_MODULE_TYPE"></span><span class="target" id="es__module_8h_1ab21ad3a33b8c717b42fe75294efc02b2"></span><em class="property"><span class="pre">enum</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_TYPE</span></code><a class="headerlink" href="#_CPPv414ES_MODULE_TYPE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>This enum represents the type of modules associated with the module handle </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_MODULE_TYPE22ES_MODULE_TYPE_UNKNOWNE">
+<span id="_CPPv3N14ES_MODULE_TYPE22ES_MODULE_TYPE_UNKNOWNE"></span><span id="_CPPv2N14ES_MODULE_TYPE22ES_MODULE_TYPE_UNKNOWNE"></span><span class="target" id="es__module_8h_1ab21ad3a33b8c717b42fe75294efc02b2aef17151b99c12fc05d7fe52295fdd5a5"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_TYPE_UNKNOWN</span></code><a class="headerlink" href="#_CPPv4N14ES_MODULE_TYPE22ES_MODULE_TYPE_UNKNOWNE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>When the module type is unknown </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_MODULE_TYPE26ES_MODULE_TYPE_IMX500_SONYE">
+<span id="_CPPv3N14ES_MODULE_TYPE26ES_MODULE_TYPE_IMX500_SONYE"></span><span id="_CPPv2N14ES_MODULE_TYPE26ES_MODULE_TYPE_IMX500_SONYE"></span><span class="target" id="es__module_8h_1ab21ad3a33b8c717b42fe75294efc02b2ac16f3495814f6502e30ebd03940469ad"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_TYPE_IMX500_SONY</span></code><a class="headerlink" href="#_CPPv4N14ES_MODULE_TYPE26ES_MODULE_TYPE_IMX500_SONYE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>The module made by Sony </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N14ES_MODULE_TYPE27ES_MODULE_TYPE_IMX500_LUCIDE">
+<span id="_CPPv3N14ES_MODULE_TYPE27ES_MODULE_TYPE_IMX500_LUCIDE"></span><span id="_CPPv2N14ES_MODULE_TYPE27ES_MODULE_TYPE_IMX500_LUCIDE"></span><span class="target" id="es__module_8h_1ab21ad3a33b8c717b42fe75294efc02b2a02573d2ef4078039f8a9821a2874f9c8"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_TYPE_IMX500_LUCID</span></code><a class="headerlink" href="#_CPPv4N14ES_MODULE_TYPE27ES_MODULE_TYPE_IMX500_LUCIDE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>The module made by Lucid </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt id="_CPPv419ES_MODULE_INPUT_PIN">
+<span id="_CPPv319ES_MODULE_INPUT_PIN"></span><span id="_CPPv219ES_MODULE_INPUT_PIN"></span><span class="target" id="es__module_8h_1a8f653e1020c9d8bd7647739628b6f57d"></span><em class="property"><span class="pre">enum</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_PIN</span></code><a class="headerlink" href="#_CPPv419ES_MODULE_INPUT_PIN" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>This enum represents the type of input pins associated with the module handle </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt id="_CPPv4N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_UNKNOWNE">
+<span id="_CPPv3N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_UNKNOWNE"></span><span id="_CPPv2N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_UNKNOWNE"></span><span class="target" id="es__module_8h_1a8f653e1020c9d8bd7647739628b6f57da3e747b6c632da1142df5f45216dae845"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_UNKNOWN</span></code><a class="headerlink" href="#_CPPv4N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_UNKNOWNE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>When the input pin type is unknown </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_RSTE">
+<span id="_CPPv3N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_RSTE"></span><span id="_CPPv2N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_RSTE"></span><span class="target" id="es__module_8h_1a8f653e1020c9d8bd7647739628b6f57daf74441d3769451dcad272877727779a4"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_RST</span></code><a class="headerlink" href="#_CPPv4N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_RSTE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>the input pin for RST </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_SW1E">
+<span id="_CPPv3N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_SW1E"></span><span id="_CPPv2N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_SW1E"></span><span class="target" id="es__module_8h_1a8f653e1020c9d8bd7647739628b6f57da34352ed4b0b9ed3e97798a71b39a6338"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_SW1</span></code><a class="headerlink" href="#_CPPv4N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_SW1E" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>the input pin for SW1 </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_SW2E">
+<span id="_CPPv3N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_SW2E"></span><span id="_CPPv2N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_SW2E"></span><span class="target" id="es__module_8h_1a8f653e1020c9d8bd7647739628b6f57da6233f25d30217f8c66a3ce07eaaa4f0e"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_SW2</span></code><a class="headerlink" href="#_CPPv4N19ES_MODULE_INPUT_PIN19ES_MODULE_INPUT_SW2E" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>the input pin for SW2 </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_BOARDIDE">
+<span id="_CPPv3N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_BOARDIDE"></span><span id="_CPPv2N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_BOARDIDE"></span><span class="target" id="es__module_8h_1a8f653e1020c9d8bd7647739628b6f57da2115877faa16d5a5f01da1dfcb19090f"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_BOARDID</span></code><a class="headerlink" href="#_CPPv4N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_BOARDIDE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>the input pin for BOARD IO </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_TRIGGERE">
+<span id="_CPPv3N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_TRIGGERE"></span><span id="_CPPv2N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_TRIGGERE"></span><span class="target" id="es__module_8h_1a8f653e1020c9d8bd7647739628b6f57daa0f958427a93d8984bf1a163f22a551b"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_TRIGGER</span></code><a class="headerlink" href="#_CPPv4N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_TRIGGERE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>the input pin for TRIGGER </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_EXP_INTE">
+<span id="_CPPv3N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_EXP_INTE"></span><span id="_CPPv2N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_EXP_INTE"></span><span class="target" id="es__module_8h_1a8f653e1020c9d8bd7647739628b6f57da4f2206ebe11671e658c75442d24036ca"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_EXP_INT</span></code><a class="headerlink" href="#_CPPv4N19ES_MODULE_INPUT_PIN23ES_MODULE_INPUT_EXP_INTE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>the input pin for EXP_INT </p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt id="_CPPv424ES_MODULE_INPUT_INT_TYPE">
+<span id="_CPPv324ES_MODULE_INPUT_INT_TYPE"></span><span id="_CPPv224ES_MODULE_INPUT_INT_TYPE"></span><span class="target" id="es__module_8h_1a8cd1fb7a319bbd4fcc28c71dd1a52c0e"></span><em class="property"><span class="pre">enum</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_INT_TYPE</span></code><a class="headerlink" href="#_CPPv424ES_MODULE_INPUT_INT_TYPE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>This enum represents the type of input pin interrupt </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt id="_CPPv4N24ES_MODULE_INPUT_INT_TYPE27ES_MODULE_INPUT_INT_UNKNOWNE">
+<span id="_CPPv3N24ES_MODULE_INPUT_INT_TYPE27ES_MODULE_INPUT_INT_UNKNOWNE"></span><span id="_CPPv2N24ES_MODULE_INPUT_INT_TYPE27ES_MODULE_INPUT_INT_UNKNOWNE"></span><span class="target" id="es__module_8h_1a8cd1fb7a319bbd4fcc28c71dd1a52c0eac938f277e8d565c03ce7023b64e56281"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_INT_UNKNOWN</span></code><a class="headerlink" href="#_CPPv4N24ES_MODULE_INPUT_INT_TYPE27ES_MODULE_INPUT_INT_UNKNOWNE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>When the input pin type is unknown </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N24ES_MODULE_INPUT_INT_TYPE26ES_MODULE_INPUT_INT_RISINGE">
+<span id="_CPPv3N24ES_MODULE_INPUT_INT_TYPE26ES_MODULE_INPUT_INT_RISINGE"></span><span id="_CPPv2N24ES_MODULE_INPUT_INT_TYPE26ES_MODULE_INPUT_INT_RISINGE"></span><span class="target" id="es__module_8h_1a8cd1fb7a319bbd4fcc28c71dd1a52c0eae67b632b51d2ce488425f38d69184a87"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_INT_RISING</span></code><a class="headerlink" href="#_CPPv4N24ES_MODULE_INPUT_INT_TYPE26ES_MODULE_INPUT_INT_RISINGE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>rising edge trigger </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N24ES_MODULE_INPUT_INT_TYPE27ES_MODULE_INPUT_INT_FALLINGE">
+<span id="_CPPv3N24ES_MODULE_INPUT_INT_TYPE27ES_MODULE_INPUT_INT_FALLINGE"></span><span id="_CPPv2N24ES_MODULE_INPUT_INT_TYPE27ES_MODULE_INPUT_INT_FALLINGE"></span><span class="target" id="es__module_8h_1a8cd1fb7a319bbd4fcc28c71dd1a52c0eac53d3d84fb296be0212ffe34d426081f"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_INT_FALLING</span></code><a class="headerlink" href="#_CPPv4N24ES_MODULE_INPUT_INT_TYPE27ES_MODULE_INPUT_INT_FALLINGE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>falling edge trigger </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N24ES_MODULE_INPUT_INT_TYPE23ES_MODULE_INPUT_INT_ANYE">
+<span id="_CPPv3N24ES_MODULE_INPUT_INT_TYPE23ES_MODULE_INPUT_INT_ANYE"></span><span id="_CPPv2N24ES_MODULE_INPUT_INT_TYPE23ES_MODULE_INPUT_INT_ANYE"></span><span class="target" id="es__module_8h_1a8cd1fb7a319bbd4fcc28c71dd1a52c0eaf53c6afd25ef48dc30b3efbc57a308be"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_INT_ANY</span></code><a class="headerlink" href="#_CPPv4N24ES_MODULE_INPUT_INT_TYPE23ES_MODULE_INPUT_INT_ANYE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>any edge trigger </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N24ES_MODULE_INPUT_INT_TYPE29ES_MODULE_INPUT_INT_LOW_LEVELE">
+<span id="_CPPv3N24ES_MODULE_INPUT_INT_TYPE29ES_MODULE_INPUT_INT_LOW_LEVELE"></span><span id="_CPPv2N24ES_MODULE_INPUT_INT_TYPE29ES_MODULE_INPUT_INT_LOW_LEVELE"></span><span class="target" id="es__module_8h_1a8cd1fb7a319bbd4fcc28c71dd1a52c0ea271619001b9dffaf0d95c657126ae9e8"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_INT_LOW_LEVEL</span></code><a class="headerlink" href="#_CPPv4N24ES_MODULE_INPUT_INT_TYPE29ES_MODULE_INPUT_INT_LOW_LEVELE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>low level trigger </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N24ES_MODULE_INPUT_INT_TYPE30ES_MODULE_INPUT_INT_HIGH_LEVELE">
+<span id="_CPPv3N24ES_MODULE_INPUT_INT_TYPE30ES_MODULE_INPUT_INT_HIGH_LEVELE"></span><span id="_CPPv2N24ES_MODULE_INPUT_INT_TYPE30ES_MODULE_INPUT_INT_HIGH_LEVELE"></span><span class="target" id="es__module_8h_1a8cd1fb7a319bbd4fcc28c71dd1a52c0eafbb096023f207ef5b5a3292740f26d98"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_MODULE_INPUT_INT_HIGH_LEVEL</span></code><a class="headerlink" href="#_CPPv4N24ES_MODULE_INPUT_INT_TYPE30ES_MODULE_INPUT_INT_HIGH_LEVELE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>high level trigger </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt id="_CPPv412esModuleOpenP14esModuleHandlei">
+<span id="_CPPv312esModuleOpenP14esModuleHandlei"></span><span id="_CPPv212esModuleOpenP14esModuleHandlei"></span><span id="esModuleOpen__esModuleHandleP.i"></span><span class="target" id="es__module_8h_1adf5733d1f3f552d444c8c5e80beafd99"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleOpen</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <span class="pre">*</span><em><span class="pre">outModule</span></em>, <span class="pre">int</span> <em><span class="pre">inModuleIndex</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412esModuleOpenP14esModuleHandlei" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleOpen</strong> opens and initializes a module specified by an index. The opened module must be closed (<strong>esModuleClose</strong>) when no longer needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[out] outModule</strong> – Opened, redan-to-use handle for the module </p></li>
+<li><p><strong>[in] inModuleIndex</strong> – Index of the module </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv413esModuleClose14esModuleHandle">
+<span id="_CPPv313esModuleClose14esModuleHandle"></span><span id="_CPPv213esModuleClose14esModuleHandle"></span><span id="esModuleClose__esModuleHandle"></span><span class="target" id="es__module_8h_1a0a27afe105d5f5f41cd7eba6ff033505"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleClose</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413esModuleClose14esModuleHandle" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleClose</strong> closes and cleans up a module opened by <strong>esModuleOpen</strong>. The opened module must be closed by this function when no longer needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>[in] inModule</strong> – Handle of the module for closing </p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv414esModuleGetNumPi">
+<span id="_CPPv314esModuleGetNumPi"></span><span id="_CPPv214esModuleGetNumPi"></span><span id="esModuleGetNum__iP"></span><span class="target" id="es__module_8h_1a89db476f24a6a79714e6033f88680861"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleGetNum</span></code><span class="sig-paren">(</span><span class="pre">int</span> <span class="pre">*</span><em><span class="pre">outNum</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv414esModuleGetNumPi" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleGetNum</strong> retrieves the number of the modules connected to the system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>[out] outNum</strong> – Number of the connected modules </p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv415esModuleGetTypeiP14ES_MODULE_TYPE">
+<span id="_CPPv315esModuleGetTypeiP14ES_MODULE_TYPE"></span><span id="_CPPv215esModuleGetTypeiP14ES_MODULE_TYPE"></span><span id="esModuleGetType__i.ES_MODULE_TYPEP"></span><span class="target" id="es__module_8h_1af42d004a9dd2f783e79c42cdda81c9aa"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleGetType</span></code><span class="sig-paren">(</span><span class="pre">int</span> <em><span class="pre">inModuleIndex</span></em>, <a class="reference internal" href="#_CPPv414ES_MODULE_TYPE" title="ES_MODULE_TYPE"><span class="pre">ES_MODULE_TYPE</span></a> <span class="pre">*</span><em><span class="pre">outType</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415esModuleGetTypeiP14ES_MODULE_TYPE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleGetType</strong> retrieves the type of the module specified by an index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModuleIndex</strong> – Index of the module </p></li>
+<li><p><strong>[out] outType</strong> – Type of the connected modules </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv415esModuleGetNameiP6size_tPc">
+<span id="_CPPv315esModuleGetNameiP6size_tPc"></span><span id="_CPPv215esModuleGetNameiP6size_tPc"></span><span id="esModuleGetName__i.sP.cP"></span><span class="target" id="es__module_8h_1aa8474558af5543c5f9d43e5823832ff0"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleGetName</span></code><span class="sig-paren">(</span><span class="pre">int</span> <em><span class="pre">inModuleIndex</span></em>, <span class="pre">size_t</span> <span class="pre">*</span><em><span class="pre">ioBufSize</span></em>, <span class="pre">char</span> <span class="pre">*</span><em><span class="pre">outBuf</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415esModuleGetNameiP6size_tPc" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleGetName</strong> copies the name of the module specified by an index into the buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModuleIndex</strong> – Index of the module </p></li>
+<li><p><strong>[inout] ioBufSize</strong> – Size of the buffer (The function sets the length of the name copied into the buffer) </p></li>
+<li><p><strong>[out] outBuf</strong> – Buffer for storing the name of the module (Null terminated char string) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv421esModuleGetPowerState14esModuleHandleP14ES_POWER_STATE">
+<span id="_CPPv321esModuleGetPowerState14esModuleHandleP14ES_POWER_STATE"></span><span id="_CPPv221esModuleGetPowerState14esModuleHandleP14ES_POWER_STATE"></span><span id="esModuleGetPowerState__esModuleHandle.ES_POWER_STATEP"></span><span class="target" id="es__module_8h_1a3ad9093c030e023f6b2bf95a85188c05"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleGetPowerState</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <a class="reference internal" href="../types.html#_CPPv414ES_POWER_STATE" title="ES_POWER_STATE"><span class="pre">ES_POWER_STATE</span></a> <span class="pre">*</span><em><span class="pre">outState</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421esModuleGetPowerState14esModuleHandleP14ES_POWER_STATE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleGetPowerState</strong> retrieves the power status of the module specified by the module handle. Depending of the module type, this function might no be supported. In such case, the function returns ES_NOT_SUPPORTED</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[out] outState</strong> – Power status of the module </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv421esModuleSetPowerState14esModuleHandle14ES_POWER_STATE">
+<span id="_CPPv321esModuleSetPowerState14esModuleHandle14ES_POWER_STATE"></span><span id="_CPPv221esModuleSetPowerState14esModuleHandle14ES_POWER_STATE"></span><span id="esModuleSetPowerState__esModuleHandle.ES_POWER_STATE"></span><span class="target" id="es__module_8h_1a861ff5e3ec08fc776bc058e0d009cf9c"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleSetPowerState</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <a class="reference internal" href="../types.html#_CPPv414ES_POWER_STATE" title="ES_POWER_STATE"><span class="pre">ES_POWER_STATE</span></a> <em><span class="pre">inState</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421esModuleSetPowerState14esModuleHandle14ES_POWER_STATE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleSetPowerState</strong> sets the power status of the module specified by the module handle. Depending of the module type, this function might no be supported. In such case, the function returns ES_NOT_SUPPORTED</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[in] inState</strong> – Power status of the module </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv413esModuleReset14esModuleHandle">
+<span id="_CPPv313esModuleReset14esModuleHandle"></span><span id="_CPPv213esModuleReset14esModuleHandle"></span><span id="esModuleReset__esModuleHandle"></span><span class="target" id="es__module_8h_1ae4559afb724fa8958b20b9910643545a"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleReset</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413esModuleReset14esModuleHandle" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleReset</strong> resets the module specified by the module handle. Depending of the module type, this function might no be supported. In such case, the function returns ES_NOT_SUPPORTED</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>[in] inModule</strong> – Handle of the module </p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv415esModuleGetLEDs14esModuleHandleP6uint32">
+<span id="_CPPv315esModuleGetLEDs14esModuleHandleP6uint32"></span><span id="_CPPv215esModuleGetLEDs14esModuleHandleP6uint32"></span><span id="esModuleGetLEDs__esModuleHandle.uint32P"></span><span class="target" id="es__module_8h_1affcb135f40aee4cc35fa8695d5566448"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleGetLEDs</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <span class="pre">*</span><em><span class="pre">outLEDs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415esModuleGetLEDs14esModuleHandleP6uint32" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleGetLEDs</strong> retrieves the LED status of the module specified by the module handle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[out] outLEDs</strong> – LED status of the module </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv415esModuleSetLEDs14esModuleHandle6uint32">
+<span id="_CPPv315esModuleSetLEDs14esModuleHandle6uint32"></span><span id="_CPPv215esModuleSetLEDs14esModuleHandle6uint32"></span><span id="esModuleSetLEDs__esModuleHandle.uint32"></span><span class="target" id="es__module_8h_1a9f1d9326fdb7483262d423c749c33391"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleSetLEDs</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inLEDs</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415esModuleSetLEDs14esModuleHandle6uint32" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleSetLEDs</strong> sets the LED status of the module specified by the module handle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[in] inLEDs</strong> – LED status of the module </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv419esModuleWriteEEPROM14esModuleHandle6uint32PK5uint86size_t6size_t">
+<span id="_CPPv319esModuleWriteEEPROM14esModuleHandle6uint32PK5uint86size_t6size_t"></span><span id="_CPPv219esModuleWriteEEPROM14esModuleHandle6uint32PK5uint86size_t6size_t"></span><span id="esModuleWriteEEPROM__esModuleHandle.uint32.uint8CP.s.s"></span><span class="target" id="es__module_8h_1a1a4201e1421110f9e417278f4d4d2f00"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleWriteEEPROM</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inDeviceIndex</span></em>, <em class="property"><span class="pre">const</span></em> <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <span class="pre">*</span><em><span class="pre">inData</span></em>, <span class="pre">size_t</span> <em><span class="pre">inOffset</span></em>, <span class="pre">size_t</span> <em><span class="pre">inByteCount</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv419esModuleWriteEEPROM14esModuleHandle6uint32PK5uint86size_t6size_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleWriteEEPROM</strong> writes data into the EEPROM specified by the EEPROM device index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[in] inDeviceIndex</strong> – EEPROM device index </p></li>
+<li><p><strong>[in] inData</strong> – Pointer to data for writing into the EEPROM </p></li>
+<li><p><strong>[in] inOffset</strong> – Write address offset on the EEPROM </p></li>
+<li><p><strong>[in] inByteCount</strong> – Size of data in byte </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv418esModuleReadEEPROM14esModuleHandle6uint32P5uint86size_t6size_t">
+<span id="_CPPv318esModuleReadEEPROM14esModuleHandle6uint32P5uint86size_t6size_t"></span><span id="_CPPv218esModuleReadEEPROM14esModuleHandle6uint32P5uint86size_t6size_t"></span><span id="esModuleReadEEPROM__esModuleHandle.uint32.uint8P.s.s"></span><span class="target" id="es__module_8h_1ab592e557b632b2b45ae493fb85581a75"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleReadEEPROM</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inDeviceIndex</span></em>, <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <span class="pre">*</span><em><span class="pre">outData</span></em>, <span class="pre">size_t</span> <em><span class="pre">inOffset</span></em>, <span class="pre">size_t</span> <em><span class="pre">inByteCount</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv418esModuleReadEEPROM14esModuleHandle6uint32P5uint86size_t6size_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleReadEEPROM</strong> reads data from the EEPROM specified by the EEPROM device index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[in] inDeviceIndex</strong> – EEPROM device index </p></li>
+<li><p><strong>[out] outData</strong> – Buffer pointer to store data from the EEPROM </p></li>
+<li><p><strong>[in] inOffset</strong> – Read address offset on the EEPROM </p></li>
+<li><p><strong>[in] inByteCount</strong> – Size of the reading out and the buffer in byte </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv436esModule_RST_SetNotificationFunction14esModuleHandlePFiPvbEPv">
+<span id="_CPPv336esModule_RST_SetNotificationFunction14esModuleHandlePFiPvbEPv"></span><span id="_CPPv236esModule_RST_SetNotificationFunction14esModuleHandlePFiPvbEPv"></span><span class="target" id="es__module_8h_1ad018c2314809cb302b909afad7aedc68"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModule_RST_SetNotificationFunction</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <span class="pre">(</span><span class="pre">*</span><em><span class="pre">inFunc</span></em><span class="pre">)</span><span class="sig-paren">(</span><span class="pre">void</span><span class="pre">*</span>, <span class="pre">bool</span><span class="sig-paren">)</span>, <span class="pre">void</span> <span class="pre">*</span><em><span class="pre">inUserData</span></em>, <span class="sig-paren">)</span><a class="headerlink" href="#_CPPv436esModule_RST_SetNotificationFunction14esModuleHandlePFiPvbEPv" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModule_RST_SetNotificationFunction</strong> sets RST notification callback function</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inDevice</strong> – Handle of the device </p></li>
+<li><p><strong>[in] inFunc</strong> – RST　Notification callback function. The function will be called with inUserData and released_event parameters, when the reset button pressed or released. If the specified callback function returns non-zero value, the library will not do further checking of the RST line. By specifying NULL to this argument, ongoing RST checking can be canceled. </p></li>
+<li><p><strong>[in] inUserData</strong> – User data pointer which will be passed to the notification function </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv425esModuleGetInputPinStatus14esModuleHandle19ES_MODULE_INPUT_PINPb">
+<span id="_CPPv325esModuleGetInputPinStatus14esModuleHandle19ES_MODULE_INPUT_PINPb"></span><span id="_CPPv225esModuleGetInputPinStatus14esModuleHandle19ES_MODULE_INPUT_PINPb"></span><span id="esModuleGetInputPinStatus__esModuleHandle.ES_MODULE_INPUT_PIN.bP"></span><span class="target" id="es__module_8h_1a7ee2343af00b95befe08028101c6e714"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleGetInputPinStatus</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <a class="reference internal" href="#_CPPv419ES_MODULE_INPUT_PIN" title="ES_MODULE_INPUT_PIN"><span class="pre">ES_MODULE_INPUT_PIN</span></a> <em><span class="pre">inInputPin</span></em>, <span class="pre">bool</span> <span class="pre">*</span><em><span class="pre">outStatus</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425esModuleGetInputPinStatus14esModuleHandle19ES_MODULE_INPUT_PINPb" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleGetInputPinStatus</strong> retrieves input pin notification callbacks function</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inDevice</strong> – Handle of the device </p></li>
+<li><p><strong>[in] inInputPin</strong> – Specify the input pin type to set the callback function </p></li>
+<li><p><strong>[out] outStatus</strong> – Input pin　status </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv436esModuleSetInputNotificationFunction14esModuleHandle19ES_MODULE_INPUT_PIN24ES_MODULE_INPUT_INT_TYPEPFiPvbEPv">
+<span id="_CPPv336esModuleSetInputNotificationFunction14esModuleHandle19ES_MODULE_INPUT_PIN24ES_MODULE_INPUT_INT_TYPEPFiPvbEPv"></span><span id="_CPPv236esModuleSetInputNotificationFunction14esModuleHandle19ES_MODULE_INPUT_PIN24ES_MODULE_INPUT_INT_TYPEPFiPvbEPv"></span><span class="target" id="es__module_8h_1ae3e5aab805113cc095337fecffb58b1a"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esModuleSetInputNotificationFunction</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <a class="reference internal" href="#_CPPv419ES_MODULE_INPUT_PIN" title="ES_MODULE_INPUT_PIN"><span class="pre">ES_MODULE_INPUT_PIN</span></a> <em><span class="pre">inInputPin</span></em>, <a class="reference internal" href="#_CPPv424ES_MODULE_INPUT_INT_TYPE" title="ES_MODULE_INPUT_INT_TYPE"><span class="pre">ES_MODULE_INPUT_INT_TYPE</span></a> <em><span class="pre">inIntType</span></em>, <span class="pre">int</span> <span class="pre">(</span><span class="pre">*</span><em><span class="pre">inFunc</span></em><span class="pre">)</span><span class="sig-paren">(</span><span class="pre">void</span><span class="pre">*</span>, <span class="pre">bool</span><span class="sig-paren">)</span>, <span class="pre">void</span> <span class="pre">*</span><em><span class="pre">inUserData</span></em>, <span class="sig-paren">)</span><a class="headerlink" href="#_CPPv436esModuleSetInputNotificationFunction14esModuleHandle19ES_MODULE_INPUT_PIN24ES_MODULE_INPUT_INT_TYPEPFiPvbEPv" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esModuleSetInputNotificationFunction</strong> sets input pin notification callbacks function</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inDevice</strong> – Handle of the device </p></li>
+<li><p><strong>[in] inInputPin</strong> – Specify the input pin type to set the callback function </p></li>
+<li><p><strong>[in] inIntType</strong> – Specify the interrupt triger type for the pin </p></li>
+<li><p><strong>[in] inFunc</strong> – Input pin　Notification callback function. The function will be called with inUserData and released_event parameters, when the reset button pressed or released. If the specified callback function returns non-zero value, the library will not do further checking of the RST line. By specifying NULL to this argument, ongoing RST checking can be canceled. </p></li>
+<li><p><strong>[in] inUserData</strong> – User data pointer which will be passed to the notification function </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="header.html" class="btn btn-neutral float-right" title="es_module.h" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="../sdk/header.html" class="btn btn-neutral" title="esdk.h" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2021-2019, Lucid Vision Labs.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../../',
+            VERSION:'1.2.28.0',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../../_static/jquery.js"></script>
+      <script type="text/javascript" src="../../_static/underscore.js"></script>
+      <script type="text/javascript" src="../../_static/doctools.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>

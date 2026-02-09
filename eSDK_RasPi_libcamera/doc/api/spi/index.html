@@ -1,0 +1,503 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>SPI Bus Access Interface &mdash; e-SDK Document 1.2.28.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="../../genindex.html"/>
+        <link rel="search" title="Search" href="../../search.html"/>
+    <link rel="top" title="e-SDK Document 1.2.28.0 documentation" href="../../index.html"/>
+        <link rel="up" title="e-SDK API" href="../index.html"/>
+        <link rel="next" title="es_spi.h" href="header.html"/>
+        <link rel="prev" title="es_i2c.h" href="../i2c/header.html"/> 
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home">
+          
+
+          <!--
+            
+            <img src="../../_static/lucid-white.svg" class="logo" />
+          -->
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.2.28
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome to e-SDK’s documentation!</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">e-SDK API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../sdk/index.html">eSDK common functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module/index.html">Camera Module Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/index.html">Device Control Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/imx500/index.html">IMX500 Specific API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../i2c/index.html">I2C Bus Access Interface</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">SPI Bus Access Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="header.html">es_spi.h</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../types.html">e-SDK types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contact.html">Contact Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../revision.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">e-SDK Document</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">e-SDK API</a> &raquo;</li>
+        
+      <li>SPI Bus Access Interface</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="spi-bus-access-interface">
+<h1>SPI Bus Access Interface<a class="headerlink" href="#spi-bus-access-interface" title="Permalink to this headline">¶</a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="header.html">es_spi.h</a></li>
+</ul>
+</div>
+<p>SPI bus access functions (SPI bus access interface) </p>
+<p><dl class="simple">
+<dt><strong>Version</strong></dt><dd><p>1.0.0 </p>
+</dd>
+</dl>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-typedefs">Typedefs</p>
+<dl class="cpp type">
+<dt id="_CPPv412esSPI_Handle">
+<span id="_CPPv312esSPI_Handle"></span><span id="_CPPv212esSPI_Handle"></span><span id="esSPI_Handle"></span><span class="target" id="es__spi_8h_1a2f44a4e8c35684cdc9eba8469a9e2cb3"></span><em class="property"><span class="pre">typedef</span> </em><em class="property"><span class="pre">const</span></em> <span class="pre">void</span> <span class="pre">*</span><code class="sig-name descname"><span class="pre">esSPI_Handle</span></code><a class="headerlink" href="#_CPPv412esSPI_Handle" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Handle for the SPI bus </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt id="_CPPv410esSPI_OpenP12esSPI_Handle14esModuleHandlei">
+<span id="_CPPv310esSPI_OpenP12esSPI_Handle14esModuleHandlei"></span><span id="_CPPv210esSPI_OpenP12esSPI_Handle14esModuleHandlei"></span><span id="esSPI_Open__esSPI_HandleP.esModuleHandle.i"></span><span class="target" id="es__spi_8h_1ab3bae46cd3862082418ab9be089cf72e"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_Open</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esSPI_Handle" title="esSPI_Handle"><span class="pre">esSPI_Handle</span></a> <span class="pre">*</span><em><span class="pre">outSPI</span></em>, <a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <em><span class="pre">inIndex</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410esSPI_OpenP12esSPI_Handle14esModuleHandlei" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_Open</strong> opens and initializes a spi bus from the specified module handle. The opened bus must be closed (<strong>esSPI_Close</strong>) when no longer needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[out] outSPI</strong> – Opend, reday-to-use handle for the spi bus </p></li>
+<li><p><strong>[in] inModule</strong> – Handle for the module </p></li>
+<li><p><strong>[in] inIndex</strong> – Index of the spi bus </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv411esSPI_Close12esSPI_Handle">
+<span id="_CPPv311esSPI_Close12esSPI_Handle"></span><span id="_CPPv211esSPI_Close12esSPI_Handle"></span><span id="esSPI_Close__esSPI_Handle"></span><span class="target" id="es__spi_8h_1ab98e595e8a6c31b788ec6a7aca430638"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_Close</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esSPI_Handle" title="esSPI_Handle"><span class="pre">esSPI_Handle</span></a> <em><span class="pre">inSPI</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411esSPI_Close12esSPI_Handle" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_Close</strong> closes and cleans up a spi bus opened by <strong>esSPI_Open</strong>. The opened bus must be closed by this function when no longer needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>[in] inSPI</strong> – Handle of the spi bus for closing </p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv412esSPI_GetNum14esModuleHandlePi">
+<span id="_CPPv312esSPI_GetNum14esModuleHandlePi"></span><span id="_CPPv212esSPI_GetNum14esModuleHandlePi"></span><span id="esSPI_GetNum__esModuleHandle.iP"></span><span class="target" id="es__spi_8h_1a897223fbeb523d5c79f6cfae7e3cabf5"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_GetNum</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <span class="pre">*</span><em><span class="pre">outNum</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412esSPI_GetNum14esModuleHandlePi" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_GetNum</strong> retrieves the number of the spi bus associated with the specified module handle</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[out] outNum</strong> – Number of the bus </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv413esSPI_GetName14esModuleHandleiP6size_tPc">
+<span id="_CPPv313esSPI_GetName14esModuleHandleiP6size_tPc"></span><span id="_CPPv213esSPI_GetName14esModuleHandleiP6size_tPc"></span><span id="esSPI_GetName__esModuleHandle.i.sP.cP"></span><span class="target" id="es__spi_8h_1acf6dd44aeb52071b5da4942280a53b43"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_GetName</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <em><span class="pre">inIndex</span></em>, <span class="pre">size_t</span> <span class="pre">*</span><em><span class="pre">ioBufSize</span></em>, <span class="pre">char</span> <span class="pre">*</span><em><span class="pre">outBuf</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413esSPI_GetName14esModuleHandleiP6size_tPc" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_GetName</strong> copies the name of the spi bus specified by an index into the buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[in] inIndex</strong> – Index of the spi bus </p></li>
+<li><p><strong>[inout] ioBufSize</strong> – Size of the buffer (The function sets the length of the name copied into the buffer) </p></li>
+<li><p><strong>[out] outBuf</strong> – Buffer for storing the name of the device (Null terminated char string) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv411esSPI_GetSS12esSPI_HandlePb">
+<span id="_CPPv311esSPI_GetSS12esSPI_HandlePb"></span><span id="_CPPv211esSPI_GetSS12esSPI_HandlePb"></span><span id="esSPI_GetSS__esSPI_Handle.bP"></span><span class="target" id="es__spi_8h_1a242db1054a5322cb7e0efe33075e0477"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_GetSS</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esSPI_Handle" title="esSPI_Handle"><span class="pre">esSPI_Handle</span></a> <em><span class="pre">inSPI</span></em>, <span class="pre">bool</span> <span class="pre">*</span><em><span class="pre">outSS</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411esSPI_GetSS12esSPI_HandlePb" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_GetSS</strong> get the SS line status</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inSPI</strong> – Handle of the spi bus </p></li>
+<li><p><strong>[out] outSS</strong> – SS line status (false=’L’ and true=’H’) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv411esSPI_SetSS12esSPI_Handleb">
+<span id="_CPPv311esSPI_SetSS12esSPI_Handleb"></span><span id="_CPPv211esSPI_SetSS12esSPI_Handleb"></span><span id="esSPI_SetSS__esSPI_Handle.b"></span><span class="target" id="es__spi_8h_1ad1a2e5c6cc862e6929b2c4814054e475"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_SetSS</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esSPI_Handle" title="esSPI_Handle"><span class="pre">esSPI_Handle</span></a> <em><span class="pre">inSPI</span></em>, <span class="pre">bool</span> <em><span class="pre">inSS</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411esSPI_SetSS12esSPI_Handleb" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_GetSS</strong> get the SS line status</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inSPI</strong> – Handle of the spi bus </p></li>
+<li><p><strong>[in] inSS</strong> – SS line status (false=’L’ and true=’H’) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv422esSPI_SetAsyncCallback12esSPI_HandlePFvPvE">
+<span id="_CPPv322esSPI_SetAsyncCallback12esSPI_HandlePFvPvE"></span><span id="_CPPv222esSPI_SetAsyncCallback12esSPI_HandlePFvPvE"></span><span class="target" id="es__spi_8h_1a837b6fa27e1a194a804d6b0779635019"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_SetAsyncCallback</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esSPI_Handle" title="esSPI_Handle"><span class="pre">esSPI_Handle</span></a> <em><span class="pre">inSPI</span></em>, <span class="pre">void</span> <span class="pre">(</span><span class="pre">*</span><em><span class="pre">inCallback</span></em><span class="pre">)</span><span class="sig-paren">(</span><span class="pre">void</span><span class="pre">*</span><span class="sig-paren">)</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv422esSPI_SetAsyncCallback12esSPI_HandlePFvPvE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_SetAsyncCallback</strong> sets a callback function for async read operation</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inSPI</strong> – Handle of the spi bus </p></li>
+<li><p><strong>[in] inCallback</strong> – Callback function which is called after the SPI read finished </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv420esSPI_GetReadTimeout12esSPI_HandlePi">
+<span id="_CPPv320esSPI_GetReadTimeout12esSPI_HandlePi"></span><span id="_CPPv220esSPI_GetReadTimeout12esSPI_HandlePi"></span><span id="esSPI_GetReadTimeout__esSPI_Handle.iP"></span><span class="target" id="es__spi_8h_1a097cfebf9c0b03832886a16de598dcd0"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_GetReadTimeout</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esSPI_Handle" title="esSPI_Handle"><span class="pre">esSPI_Handle</span></a> <em><span class="pre">inSPI</span></em>, <span class="pre">int</span> <span class="pre">*</span><em><span class="pre">outReadTimeout</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420esSPI_GetReadTimeout12esSPI_HandlePi" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_GetReadTimeout</strong> gets a timeout value for read operation</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inSPI</strong> – Handle of the spi bus </p></li>
+<li><p><strong>[out] outReadTimeout</strong> – Timeout value in milliseconds </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv420esSPI_SetReadTimeout12esSPI_Handlei">
+<span id="_CPPv320esSPI_SetReadTimeout12esSPI_Handlei"></span><span id="_CPPv220esSPI_SetReadTimeout12esSPI_Handlei"></span><span id="esSPI_SetReadTimeout__esSPI_Handle.i"></span><span class="target" id="es__spi_8h_1af856af7299b700ada573b74e901c4899"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_SetReadTimeout</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esSPI_Handle" title="esSPI_Handle"><span class="pre">esSPI_Handle</span></a> <em><span class="pre">inSPI</span></em>, <span class="pre">int</span> <em><span class="pre">inReadTimeout</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420esSPI_SetReadTimeout12esSPI_Handlei" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_SetReadTimeout</strong> sets a timeout value for read operation</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inSPI</strong> – Handle of the spi bus </p></li>
+<li><p><strong>[in] inReadTimeout</strong> – Timeout value in milliseconds </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv411esSPI_Write12esSPI_HandleP6size_tPKv">
+<span id="_CPPv311esSPI_Write12esSPI_HandleP6size_tPKv"></span><span id="_CPPv211esSPI_Write12esSPI_HandleP6size_tPKv"></span><span id="esSPI_Write__esSPI_Handle.sP.voidCP"></span><span class="target" id="es__spi_8h_1aa373168ab2ec48aee8117cfc4015572c"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_Write</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esSPI_Handle" title="esSPI_Handle"><span class="pre">esSPI_Handle</span></a> <em><span class="pre">inSPI</span></em>, <span class="pre">size_t</span> <span class="pre">*</span><em><span class="pre">ioDataSize</span></em>, <em class="property"><span class="pre">const</span></em> <span class="pre">void</span> <span class="pre">*</span><em><span class="pre">inData</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411esSPI_Write12esSPI_HandleP6size_tPKv" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_Write</strong> writes data to the spi slave device</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inSPI</strong> – Handle of the spi bus </p></li>
+<li><p><strong>[inout] ioDataSize</strong> – Write size in byte </p></li>
+<li><p><strong>[in] inData</strong> – Data to write </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv410esSPI_Read12esSPI_HandleP6size_tPv">
+<span id="_CPPv310esSPI_Read12esSPI_HandleP6size_tPv"></span><span id="_CPPv210esSPI_Read12esSPI_HandleP6size_tPv"></span><span id="esSPI_Read__esSPI_Handle.sP.voidP"></span><span class="target" id="es__spi_8h_1ad7b70ddbcebe3388d57215e8786b72ea"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_Read</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esSPI_Handle" title="esSPI_Handle"><span class="pre">esSPI_Handle</span></a> <em><span class="pre">inSPI</span></em>, <span class="pre">size_t</span> <span class="pre">*</span><em><span class="pre">ioDataSize</span></em>, <span class="pre">void</span> <span class="pre">*</span><em><span class="pre">outData</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410esSPI_Read12esSPI_HandleP6size_tPv" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_Read</strong> reads data from the spi slave device and copies received data into outData</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inSPI</strong> – Handle of the spi bus </p></li>
+<li><p><strong>[inout] ioDataSize</strong> – Read size in byte (Need to set the size of outData) </p></li>
+<li><p><strong>[out] outData</strong> – Buffer for received data </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv415esSPI_AsyncRead12esSPI_HandlePv6size_tPv">
+<span id="_CPPv315esSPI_AsyncRead12esSPI_HandlePv6size_tPv"></span><span id="_CPPv215esSPI_AsyncRead12esSPI_HandlePv6size_tPv"></span><span id="esSPI_AsyncRead__esSPI_Handle.voidP.s.voidP"></span><span class="target" id="es__spi_8h_1a1643fb2243a166d919bb9c168267db7b"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_AsyncRead</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esSPI_Handle" title="esSPI_Handle"><span class="pre">esSPI_Handle</span></a> <em><span class="pre">inSPI</span></em>, <span class="pre">void</span> <span class="pre">*</span><em><span class="pre">inBufPtr</span></em>, <span class="pre">size_t</span> <em><span class="pre">inBufSize</span></em>, <span class="pre">void</span> <span class="pre">*</span><em><span class="pre">inCallbackUserData</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415esSPI_AsyncRead12esSPI_HandlePv6size_tPv" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_AsyncRead</strong> reads data from the spi slave device and copies received data into outData asynchronously (put the read request into a que)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inSPI</strong> – Handle of the spi bus </p></li>
+<li><p><strong>[in] inBufPtr</strong> – Pointer to buffer to store recived data </p></li>
+<li><p><strong>[in] inBufSize</strong> – Buffer size in byte </p></li>
+<li><p><strong>[in] inCallbackUserData</strong> – User data which is passed to the callback function </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv415esSPI_AsyncWait12esSPI_HandleP6size_t5int32">
+<span id="_CPPv315esSPI_AsyncWait12esSPI_HandleP6size_t5int32"></span><span id="_CPPv215esSPI_AsyncWait12esSPI_HandleP6size_t5int32"></span><span id="esSPI_AsyncWait__esSPI_Handle.sP.int32"></span><span class="target" id="es__spi_8h_1a8eb3a7b6a771d436111bf5466edc55ab"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esSPI_AsyncWait</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esSPI_Handle" title="esSPI_Handle"><span class="pre">esSPI_Handle</span></a> <em><span class="pre">inSPI</span></em>, <span class="pre">size_t</span> <span class="pre">*</span><em><span class="pre">outDataSize</span></em>, <a class="reference internal" href="../types.html#_CPPv45int32" title="int32"><span class="pre">int32</span></a> <em><span class="pre">inTimeout</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415esSPI_AsyncWait12esSPI_HandleP6size_t5int32" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esSPI_AsyncWait</strong> waits completion of asynchronous read operation initiated by <a class="reference internal" href="#es__spi_8h_1a1643fb2243a166d919bb9c168267db7b"><span class="std std-ref">esSPI_AsyncRead()</span></a></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inSPI</strong> – Handle of the spi bus </p></li>
+<li><p><strong>[out] outDataSize</strong> – Received data size (if NULL is set to this, all on-going transaction will be canceled) </p></li>
+<li><p><strong>[in] inTimeout</strong> – Wait timeout (ms) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="header.html" class="btn btn-neutral float-right" title="es_spi.h" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="../i2c/header.html" class="btn btn-neutral" title="es_i2c.h" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2021-2019, Lucid Vision Labs.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../../',
+            VERSION:'1.2.28.0',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../../_static/jquery.js"></script>
+      <script type="text/javascript" src="../../_static/underscore.js"></script>
+      <script type="text/javascript" src="../../_static/doctools.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>

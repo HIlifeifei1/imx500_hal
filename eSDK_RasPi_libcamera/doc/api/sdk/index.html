@@ -1,0 +1,446 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>eSDK common functions &mdash; e-SDK Document 1.2.28.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="../../genindex.html"/>
+        <link rel="search" title="Search" href="../../search.html"/>
+    <link rel="top" title="e-SDK Document 1.2.28.0 documentation" href="../../index.html"/>
+        <link rel="up" title="e-SDK API" href="../index.html"/>
+        <link rel="next" title="esdk.h" href="header.html"/>
+        <link rel="prev" title="e-SDK API" href="../index.html"/> 
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home">
+          
+
+          <!--
+            
+            <img src="../../_static/lucid-white.svg" class="logo" />
+          -->
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.2.28
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome to e-SDK’s documentation!</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">e-SDK API</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">eSDK common functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="header.html">esdk.h</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module/index.html">Camera Module Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/index.html">Device Control Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/imx500/index.html">IMX500 Specific API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../i2c/index.html">I2C Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spi/index.html">SPI Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../types.html">e-SDK types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contact.html">Contact Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../revision.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">e-SDK Document</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">e-SDK API</a> &raquo;</li>
+        
+      <li>eSDK common functions</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="esdk-common-functions">
+<h1>eSDK common functions<a class="headerlink" href="#esdk-common-functions" title="Permalink to this headline">¶</a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="header.html">esdk.h</a></li>
+</ul>
+</div>
+<p>eSDK initialize/dispose functions (SDK common functions) </p>
+<p><dl class="simple">
+<dt><strong>Version</strong></dt><dd><p>1.0.0 </p>
+</dd>
+</dl>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
+<dl class="cpp enum">
+<dt id="_CPPv416ES_PLATFORM_TYPE">
+<span id="_CPPv316ES_PLATFORM_TYPE"></span><span id="_CPPv216ES_PLATFORM_TYPE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049"></span><em class="property"><span class="pre">enum</span> </em><code class="sig-name descname"><span class="pre">ES_PLATFORM_TYPE</span></code><a class="headerlink" href="#_CPPv416ES_PLATFORM_TYPE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>This enum represents the type of platform </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE24ES_PLATFORM_TYPE_UNKNOWNE">
+<span id="_CPPv3N16ES_PLATFORM_TYPE24ES_PLATFORM_TYPE_UNKNOWNE"></span><span id="_CPPv2N16ES_PLATFORM_TYPE24ES_PLATFORM_TYPE_UNKNOWNE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049a893d3d5b1826856d226e68c4ce7590ed"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_PLATFORM_TYPE_UNKNOWN</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE24ES_PLATFORM_TYPE_UNKNOWNE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Unknown platform type </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE17ES_RASPI_SONY_POCE">
+<span id="_CPPv3N16ES_PLATFORM_TYPE17ES_RASPI_SONY_POCE"></span><span id="_CPPv2N16ES_PLATFORM_TYPE17ES_RASPI_SONY_POCE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049a69c1608a668dd8cbbd3656863421a9ae"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_RASPI_SONY_POC</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE17ES_RASPI_SONY_POCE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>RasPi with Sony PoC module </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE21ES_RASPI_LUCID_DETECTE">
+<span id="_CPPv3N16ES_PLATFORM_TYPE21ES_RASPI_LUCID_DETECTE"></span><span id="_CPPv2N16ES_PLATFORM_TYPE21ES_RASPI_LUCID_DETECTE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049a844d1f9bbffb6521db9bdda4308ff44d"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_RASPI_LUCID_DETECT</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE21ES_RASPI_LUCID_DETECTE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>This option lets the SDK to decide which module is connected </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE21ES_RASPI_LUCID_TYPE2AE">
+<span id="_CPPv3N16ES_PLATFORM_TYPE21ES_RASPI_LUCID_TYPE2AE"></span><span id="_CPPv2N16ES_PLATFORM_TYPE21ES_RASPI_LUCID_TYPE2AE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049adf52b7d26d14c494c9b38259b1e6663d"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_RASPI_LUCID_TYPE2A</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE21ES_RASPI_LUCID_TYPE2AE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>RasPi with Lucid Type2A module </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE26ES_RASPI_LUCID_TYPE2A_GPIOE">
+<span id="_CPPv3N16ES_PLATFORM_TYPE26ES_RASPI_LUCID_TYPE2A_GPIOE"></span><span id="_CPPv2N16ES_PLATFORM_TYPE26ES_RASPI_LUCID_TYPE2A_GPIOE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049a9043b89e5defde1203b8fd45d95e78be"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_RASPI_LUCID_TYPE2A_GPIO</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE26ES_RASPI_LUCID_TYPE2A_GPIOE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>RasPi with Lucid Type2A module and GPIO option board </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE18ES_RASPI_LUCID_CM4E">
+<span id="_CPPv3N16ES_PLATFORM_TYPE18ES_RASPI_LUCID_CM4E"></span><span id="_CPPv2N16ES_PLATFORM_TYPE18ES_RASPI_LUCID_CM4E"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049a59fd15e0adbb5c90f298a1df6eba34f2"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_RASPI_LUCID_CM4</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE18ES_RASPI_LUCID_CM4E" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Lucid’s RasPi CM4 camera </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE27ES_ESP32_LUCID_TYPE3_PRE_TSE">
+<span id="_CPPv3N16ES_PLATFORM_TYPE27ES_ESP32_LUCID_TYPE3_PRE_TSE"></span><span id="_CPPv2N16ES_PLATFORM_TYPE27ES_ESP32_LUCID_TYPE3_PRE_TSE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049a2d6cd7563749d2fc13496d2d2e303064"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_ESP32_LUCID_TYPE3_PRE_TS</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE27ES_ESP32_LUCID_TYPE3_PRE_TSE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>ESP32 pre-TS </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE23ES_ESP32_LUCID_TYPE3_TSE">
+<span id="_CPPv3N16ES_PLATFORM_TYPE23ES_ESP32_LUCID_TYPE3_TSE"></span><span id="_CPPv2N16ES_PLATFORM_TYPE23ES_ESP32_LUCID_TYPE3_TSE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049afacbb1e3937f6f34566928a405f137f1"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_ESP32_LUCID_TYPE3_TS</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE23ES_ESP32_LUCID_TYPE3_TSE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>ESP32 TS </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE28ES_ESP32_LUCID_TYPE3_TS_WIFIE">
+<span id="_CPPv3N16ES_PLATFORM_TYPE28ES_ESP32_LUCID_TYPE3_TS_WIFIE"></span><span id="_CPPv2N16ES_PLATFORM_TYPE28ES_ESP32_LUCID_TYPE3_TS_WIFIE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049a42f7bccc52b44174bf8bf7d8e2379fbe"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_ESP32_LUCID_TYPE3_TS_WIFI</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE28ES_ESP32_LUCID_TYPE3_TS_WIFIE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>ESP32 TS (WIFI variant) </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE23ES_ESP32_LUCID_TYPE3_ESE">
+<span id="_CPPv3N16ES_PLATFORM_TYPE23ES_ESP32_LUCID_TYPE3_ESE"></span><span id="_CPPv2N16ES_PLATFORM_TYPE23ES_ESP32_LUCID_TYPE3_ESE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049ac0dd81d320295559ea3a1d9d994d47be"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_ESP32_LUCID_TYPE3_ES</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE23ES_ESP32_LUCID_TYPE3_ESE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>ESP32 ES </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE28ES_ESP32_LUCID_TYPE3_ES_WIFIE">
+<span id="_CPPv3N16ES_PLATFORM_TYPE28ES_ESP32_LUCID_TYPE3_ES_WIFIE"></span><span id="_CPPv2N16ES_PLATFORM_TYPE28ES_ESP32_LUCID_TYPE3_ES_WIFIE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049a361f093867506314c7ec46318f711dc9"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_ESP32_LUCID_TYPE3_ES_WIFI</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE28ES_ESP32_LUCID_TYPE3_ES_WIFIE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>ESP32 ES (WIFI variant) </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt id="_CPPv4N16ES_PLATFORM_TYPE19ES_CAM_LUCID_TRITONE">
+<span id="_CPPv3N16ES_PLATFORM_TYPE19ES_CAM_LUCID_TRITONE"></span><span id="_CPPv2N16ES_PLATFORM_TYPE19ES_CAM_LUCID_TRITONE"></span><span class="target" id="esdk_8h_1a6f5f5875caf8bd551d7b20ae671b6049a919cfbf814d1537263143fa7464ed10d"></span><em class="property"><span class="pre">enumerator</span> </em><code class="sig-name descname"><span class="pre">ES_CAM_LUCID_TRITON</span></code><a class="headerlink" href="#_CPPv4N16ES_PLATFORM_TYPE19ES_CAM_LUCID_TRITONE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Lucid Triton (Phoenix) </p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt id="_CPPv46esInit16ES_PLATFORM_TYPEPK16es_InitParameter">
+<span id="_CPPv36esInit16ES_PLATFORM_TYPEPK16es_InitParameter"></span><span id="_CPPv26esInit16ES_PLATFORM_TYPEPK16es_InitParameter"></span><span id="esInit__ES_PLATFORM_TYPE.es_InitParameterCP"></span><span class="target" id="esdk_8h_1a03d68da78dd1d406ff25f49d8a5312fb"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esInit</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv416ES_PLATFORM_TYPE" title="ES_PLATFORM_TYPE"><span class="pre">ES_PLATFORM_TYPE</span></a> <em><span class="pre">inType</span></em>, <em class="property"><span class="pre">const</span></em> <a class="reference internal" href="#_CPPv416es_InitParameter" title="es_InitParameter"><span class="pre">es_InitParameter</span></a> <span class="pre">*</span><em><span class="pre">inInitParameter</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv46esInit16ES_PLATFORM_TYPEPK16es_InitParameter" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esInit</strong> initializes the SDK and reserves necessary resources.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inType</strong> – Specify the type of the platform </p></li>
+<li><p><strong>[in] inInitParameter</strong> – SDK initialization parameter (can be NULL = use the default) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv417esGetPlatformTypeP16ES_PLATFORM_TYPE">
+<span id="_CPPv317esGetPlatformTypeP16ES_PLATFORM_TYPE"></span><span id="_CPPv217esGetPlatformTypeP16ES_PLATFORM_TYPE"></span><span id="esGetPlatformType__ES_PLATFORM_TYPEP"></span><span class="target" id="esdk_8h_1a3b6bd1df086d86cace924f03e522fa59"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esGetPlatformType</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv416ES_PLATFORM_TYPE" title="ES_PLATFORM_TYPE"><span class="pre">ES_PLATFORM_TYPE</span></a> <span class="pre">*</span><em><span class="pre">outType</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv417esGetPlatformTypeP16ES_PLATFORM_TYPE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esGetPlatformType</strong> retrieves the platform type that was specified or detected by the call of <a class="reference internal" href="#esdk_8h_1a03d68da78dd1d406ff25f49d8a5312fb"><span class="std std-ref">esInit()</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>[out] outType</strong> – the type of the platform </p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv49esDisposev">
+<span id="_CPPv39esDisposev"></span><span id="_CPPv29esDisposev"></span><span id="esDispose__void"></span><span class="target" id="esdk_8h_1a4e600023a8cc41b9c1531ff31373aa4f"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esDispose</span></code><span class="sig-paren">(</span><span class="pre">void</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv49esDisposev" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esDispose</strong> discards reserved resources by the SDK</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv413esGetErrorStr12ES_API_ERROR">
+<span id="_CPPv313esGetErrorStr12ES_API_ERROR"></span><span id="_CPPv213esGetErrorStr12ES_API_ERROR"></span><span id="esGetErrorStr__ES_API_ERROR"></span><span class="target" id="esdk_8h_1acb7ea02a3d501fb81367dad057eb5dc7"></span><em class="property"><span class="pre">const</span></em> <span class="pre">char</span> <span class="pre">*</span><code class="sig-name descname"><span class="pre">esGetErrorStr</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <em><span class="pre">inError</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413esGetErrorStr12ES_API_ERROR" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esGetErrorStr</strong> retrieves an error code string for a specified error</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>Error code string </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv420esGetPlatformTypeStr16ES_PLATFORM_TYPE">
+<span id="_CPPv320esGetPlatformTypeStr16ES_PLATFORM_TYPE"></span><span id="_CPPv220esGetPlatformTypeStr16ES_PLATFORM_TYPE"></span><span id="esGetPlatformTypeStr__ES_PLATFORM_TYPE"></span><span class="target" id="esdk_8h_1ad3719f1cb26cffa2fa607007e1793abe"></span><em class="property"><span class="pre">const</span></em> <span class="pre">char</span> <span class="pre">*</span><code class="sig-name descname"><span class="pre">esGetPlatformTypeStr</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv416ES_PLATFORM_TYPE" title="ES_PLATFORM_TYPE"><span class="pre">ES_PLATFORM_TYPE</span></a> <em><span class="pre">inType</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420esGetPlatformTypeStr16ES_PLATFORM_TYPE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esGetPlatformTypeStr</strong> retrieves an ES_PLATFORM_TYPE string</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>ES_PLATFORM_TYPE string </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv424esGetPlatformTypeFromStrPKc">
+<span id="_CPPv324esGetPlatformTypeFromStrPKc"></span><span id="_CPPv224esGetPlatformTypeFromStrPKc"></span><span id="esGetPlatformTypeFromStr__cCP"></span><span class="target" id="esdk_8h_1ae8468a13977e64fb4b4348fbf9c8832c"></span><a class="reference internal" href="#_CPPv416ES_PLATFORM_TYPE" title="ES_PLATFORM_TYPE"><span class="pre">ES_PLATFORM_TYPE</span></a> <code class="sig-name descname"><span class="pre">esGetPlatformTypeFromStr</span></code><span class="sig-paren">(</span><em class="property"><span class="pre">const</span></em> <span class="pre">char</span> <span class="pre">*</span><em><span class="pre">inStr</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv424esGetPlatformTypeFromStrPKc" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esGetPlatformTypeFromStr</strong> retrieves an ES_PLATFORM_TYPE from string</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>ES_PLATFORM_TYPE </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt id="_CPPv416es_InitParameter">
+<span id="_CPPv316es_InitParameter"></span><span id="_CPPv216es_InitParameter"></span><span id="es_InitParameter"></span><span class="target" id="structes___init_parameter"></span><em class="property"><span class="pre">struct</span> </em><code class="sig-name descname"><span class="pre">es_InitParameter</span></code><a class="headerlink" href="#_CPPv416es_InitParameter" title="Permalink to this definition">¶</a><br /></dt>
+<dd><em>#include &lt;esdk.h&gt;</em><p>This structure holds necessary parameters for initializing the SDK </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt id="_CPPv4N16es_InitParameter18spi_tx_buffer_sizeE">
+<span id="_CPPv3N16es_InitParameter18spi_tx_buffer_sizeE"></span><span id="_CPPv2N16es_InitParameter18spi_tx_buffer_sizeE"></span><span id="es_InitParameter::spi_tx_buffer_size__s"></span><span class="target" id="structes___init_parameter_1a1961d4d87f47cfce04ecbca72d087b44"></span><span class="pre">size_t</span> <code class="sig-name descname"><span class="pre">spi_tx_buffer_size</span></code><a class="headerlink" href="#_CPPv4N16es_InitParameter18spi_tx_buffer_sizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Size of the SPI internal TX buffer </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N16es_InitParameter18spi_rx_buffer_sizeE">
+<span id="_CPPv3N16es_InitParameter18spi_rx_buffer_sizeE"></span><span id="_CPPv2N16es_InitParameter18spi_rx_buffer_sizeE"></span><span id="es_InitParameter::spi_rx_buffer_size__s"></span><span class="target" id="structes___init_parameter_1a8249bd625e8529218306d1bed72b5206"></span><span class="pre">size_t</span> <code class="sig-name descname"><span class="pre">spi_rx_buffer_size</span></code><a class="headerlink" href="#_CPPv4N16es_InitParameter18spi_rx_buffer_sizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Size of the SPI internal RX buffer </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="header.html" class="btn btn-neutral float-right" title="esdk.h" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="../index.html" class="btn btn-neutral" title="e-SDK API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2021-2019, Lucid Vision Labs.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../../',
+            VERSION:'1.2.28.0',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../../_static/jquery.js"></script>
+      <script type="text/javascript" src="../../_static/underscore.js"></script>
+      <script type="text/javascript" src="../../_static/doctools.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>

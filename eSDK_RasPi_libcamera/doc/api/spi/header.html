@@ -1,0 +1,435 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>es_spi.h &mdash; e-SDK Document 1.2.28.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="../../genindex.html"/>
+        <link rel="search" title="Search" href="../../search.html"/>
+    <link rel="top" title="e-SDK Document 1.2.28.0 documentation" href="../../index.html"/>
+        <link rel="up" title="SPI Bus Access Interface" href="index.html"/>
+        <link rel="next" title="e-SDK types" href="../types.html"/>
+        <link rel="prev" title="SPI Bus Access Interface" href="index.html"/> 
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home">
+          
+
+          <!--
+            
+            <img src="../../_static/lucid-white.svg" class="logo" />
+          -->
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.2.28
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome to e-SDK’s documentation!</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">e-SDK API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../sdk/index.html">eSDK common functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module/index.html">Camera Module Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/index.html">Device Control Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/imx500/index.html">IMX500 Specific API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../i2c/index.html">I2C Bus Access Interface</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">SPI Bus Access Interface</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">es_spi.h</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../types.html">e-SDK types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contact.html">Contact Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../revision.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">e-SDK Document</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">e-SDK API</a> &raquo;</li>
+        
+          <li><a href="index.html">SPI Bus Access Interface</a> &raquo;</li>
+        
+      <li>es_spi.h</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="es-spi-h">
+<h1>es_spi.h<a class="headerlink" href="#es-spi-h" title="Permalink to this headline">¶</a></h1>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// =============================================================================</span>
+<span class="c1">// es_spi.h</span>
+<span class="c1">//</span>
+<span class="c1">//  Copyright (C) 2020-2019 Lucid Vision Labs, Inc. All Rights Reserved.</span>
+<span class="c1">//</span>
+<span class="c1">//  This software is the confidential and proprietary information of</span>
+<span class="c1">//  Lucid Vision Labs, Inc. (&quot;Confidential Information&quot;). You shall not</span>
+<span class="c1">//  disclose such Confidential Information and shall use it only in</span>
+<span class="c1">//  accordance with the terms of the license agreement you entered into</span>
+<span class="c1">//  with Lucid Vision Labs, Inc.</span>
+<span class="c1">//</span>
+<span class="c1">//  LUCID VISION LABS, INC. MAKES NO REPRESENTATIONS OR WARRANTIES ABOUT THE</span>
+<span class="c1">//  SUITABILITY OF THE SOFTWARE, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT</span>
+<span class="c1">//  LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR</span>
+<span class="c1">//  A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. LUCID VISION LABS, INC. SHALL NOT</span>
+<span class="c1">//  BE LIABLE FOR ANY DAMAGES SUFFERED BY LICENSEE AS A RESULT OF USING,</span>
+<span class="c1">//  MODIFYING OR DISTRIBUTING THIS SOFTWARE OR ITS DERIVATIVES.</span>
+<span class="c1">// =============================================================================</span>
+<span class="cm">/*!</span>
+<span class="cm">  \file     es_spi.h</span>
+<span class="cm">  \version  1.0.0</span>
+<span class="cm">  \brief    SPI bus access functions (SPI bus access interface)</span>
+<span class="cm">*/</span>
+
+<span class="cp">#ifndef E_SDK_SPI_H_</span>
+<span class="cp">#define E_SDK_SPI_H_</span>
+<span class="cp">#ifdef __cplusplus</span>
+<span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="p">{</span>
+<span class="cp">#endif</span>
+
+<span class="c1">// Includes --------------------------------------------------------------------</span>
+<span class="cp">#include</span> <span class="cpf">&quot;es_types.h&quot;</span><span class="cp"></span>
+
+<span class="c1">// Types -----------------------------------------------------------------------</span>
+<span class="cm">/**</span>
+<span class="cm">* Handle for the SPI bus</span>
+<span class="cm">*/</span>
+<span class="k">typedef</span> <span class="k">const</span> <span class="kt">void</span>  <span class="o">*</span><span class="n">esSPI_Handle</span><span class="p">;</span>
+
+<span class="c1">// Functions -------------------------------------------------------------------</span>
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_Open opens and initializes a spi bus from the specified</span>
+<span class="cm"> * module handle.</span>
+<span class="cm"> * The opened bus must be closed (\b esSPI_Close) when no longer needed.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[out]    outSPI          Opend, reday-to-use handle for the spi bus</span>
+<span class="cm"> * @param[in]     inModule        Handle for the module</span>
+<span class="cm"> * @param[in]     inIndex         Index of the spi bus</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_Open</span><span class="p">(</span><span class="n">esSPI_Handle</span> <span class="o">*</span><span class="n">outSPI</span><span class="p">,</span> <span class="n">esModuleHandle</span> <span class="n">inModule</span><span class="p">,</span> <span class="kt">int</span> <span class="n">inIndex</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_Close closes and cleans up a spi bus opened by</span>
+<span class="cm"> * \b esSPI_Open.</span>
+<span class="cm"> * The opened bus must be closed by this function when no longer needed.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inSPI           Handle of the spi bus for closing</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_Close</span><span class="p">(</span><span class="n">esSPI_Handle</span> <span class="n">inSPI</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_GetNum retrieves the number of the spi bus associated</span>
+<span class="cm"> * with the specified module handle</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inModule        Handle of the module</span>
+<span class="cm"> * @param[out]    outNum          Number of the bus</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_GetNum</span><span class="p">(</span><span class="n">esModuleHandle</span> <span class="n">inModule</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">outNum</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_GetName copies the name of the spi bus specified by an index into the buffer.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inModule        Handle of the module</span>
+<span class="cm"> * @param[in]     inIndex         Index of the spi bus</span>
+<span class="cm"> * @param[inout]  ioBufSize       Size of the buffer (The function sets the length of the name copied into the buffer)</span>
+<span class="cm"> * @param[out]    outBuf          Buffer for storing the name of the device (Null terminated char string)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_GetName</span><span class="p">(</span><span class="n">esModuleHandle</span> <span class="n">inModule</span><span class="p">,</span> <span class="kt">int</span> <span class="n">inIndex</span><span class="p">,</span> <span class="kt">size_t</span> <span class="o">*</span><span class="n">ioBufSize</span><span class="p">,</span> <span class="kt">char</span> <span class="o">*</span><span class="n">outBuf</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_GetSS get the SS line status</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inSPI           Handle of the spi bus</span>
+<span class="cm"> * @param[out]    outSS           SS line status (false=&#39;L&#39; and true=&#39;H&#39;)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_GetSS</span><span class="p">(</span><span class="n">esSPI_Handle</span> <span class="n">inSPI</span><span class="p">,</span> <span class="kt">bool</span> <span class="o">*</span><span class="n">outSS</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_GetSS get the SS line status</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inSPI           Handle of the spi bus</span>
+<span class="cm"> * @param[in]     inSS           SS line status (false=&#39;L&#39; and true=&#39;H&#39;)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_SetSS</span><span class="p">(</span><span class="n">esSPI_Handle</span> <span class="n">inSPI</span><span class="p">,</span> <span class="kt">bool</span> <span class="n">inSS</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_SetAsyncCallback sets a callback function for async read operation</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inSPI           Handle of the spi bus</span>
+<span class="cm"> * @param[in]     inCallback      Callback function which is called after the SPI read finished</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_SetAsyncCallback</span><span class="p">(</span><span class="n">esSPI_Handle</span> <span class="n">inSPI</span><span class="p">,</span> <span class="kt">void</span> <span class="p">(</span><span class="o">*</span><span class="n">inCallback</span><span class="p">)(</span><span class="kt">void</span> <span class="o">*</span><span class="p">));</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_GetReadTimeout gets a timeout value for read operation</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inSPI           Handle of the spi bus</span>
+<span class="cm"> * @param[out]    outReadTimeout  Timeout value in milliseconds</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_GetReadTimeout</span><span class="p">(</span><span class="n">esSPI_Handle</span> <span class="n">inSPI</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">outReadTimeout</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_SetReadTimeout sets a timeout value for read operation</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inSPI           Handle of the spi bus</span>
+<span class="cm"> * @param[in]     inReadTimeout   Timeout value in milliseconds</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_SetReadTimeout</span><span class="p">(</span><span class="n">esSPI_Handle</span> <span class="n">inSPI</span><span class="p">,</span> <span class="kt">int</span> <span class="n">inReadTimeout</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_Write writes data to the spi slave device</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inSPI           Handle of the spi bus</span>
+<span class="cm"> * @param[inout]  ioDataSize      Write size in byte</span>
+<span class="cm"> * @param[in]     inData          Data to write</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_Write</span><span class="p">(</span><span class="n">esSPI_Handle</span> <span class="n">inSPI</span><span class="p">,</span> <span class="kt">size_t</span> <span class="o">*</span><span class="n">ioDataSize</span><span class="p">,</span> <span class="k">const</span> <span class="kt">void</span> <span class="o">*</span><span class="n">inData</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_Read reads data from the spi slave device and copies received data</span>
+<span class="cm"> * into outData</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inSPI           Handle of the spi bus</span>
+<span class="cm"> * @param[inout]  ioDataSize      Read size in byte (Need to set the size of outData)</span>
+<span class="cm"> * @param[out]    outData         Buffer for received data</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_Read</span><span class="p">(</span><span class="n">esSPI_Handle</span> <span class="n">inSPI</span><span class="p">,</span> <span class="kt">size_t</span> <span class="o">*</span><span class="n">ioDataSize</span><span class="p">,</span> <span class="kt">void</span> <span class="o">*</span><span class="n">outData</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_AsyncRead reads data from the spi slave device and copies received data</span>
+<span class="cm"> * into outData asynchronously (put the read request into a que)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inSPI               Handle of the spi bus</span>
+<span class="cm"> * @param[in]     inBufPtr            Pointer to buffer to store recived data</span>
+<span class="cm"> * @param[in]     inBufSize           Buffer size in byte</span>
+<span class="cm"> * @param[in]     inCallbackUserData  User data which is passed to the callback function</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_AsyncRead</span><span class="p">(</span><span class="n">esSPI_Handle</span> <span class="n">inSPI</span><span class="p">,</span> <span class="kt">void</span> <span class="o">*</span><span class="n">inBufPtr</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">inBufSize</span><span class="p">,</span>
+                             <span class="kt">void</span> <span class="o">*</span><span class="n">inCallbackUserData</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esSPI_AsyncWait waits completion of asynchronous read operation initiated by</span>
+<span class="cm"> * esSPI_AsyncRead()</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inSPI               Handle of the spi bus</span>
+<span class="cm"> * @param[out]    outDataSize         Received data size (if NULL is set to this, all on-going transaction will be canceled)</span>
+<span class="cm"> * @param[in]     inTimeout           Wait timeout (ms)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esSPI_AsyncWait</span><span class="p">(</span><span class="n">esSPI_Handle</span> <span class="n">inSPI</span><span class="p">,</span> <span class="kt">size_t</span> <span class="o">*</span><span class="n">outDataSize</span><span class="p">,</span> <span class="n">int32</span> <span class="n">inTimeout</span><span class="p">);</span>
+
+<span class="cp">#ifdef __cplusplus</span>
+<span class="p">}</span>
+<span class="cp">#endif</span>
+<span class="cp">#endif  </span><span class="c1">// E_SDK_SPI_H_</span>
+</pre></div>
+</div>
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="../types.html" class="btn btn-neutral float-right" title="e-SDK types" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="index.html" class="btn btn-neutral" title="SPI Bus Access Interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2021-2019, Lucid Vision Labs.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../../',
+            VERSION:'1.2.28.0',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../../_static/jquery.js"></script>
+      <script type="text/javascript" src="../../_static/underscore.js"></script>
+      <script type="text/javascript" src="../../_static/doctools.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>

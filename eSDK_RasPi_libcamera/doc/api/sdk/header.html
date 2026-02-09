@@ -1,0 +1,380 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>esdk.h &mdash; e-SDK Document 1.2.28.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="../../genindex.html"/>
+        <link rel="search" title="Search" href="../../search.html"/>
+    <link rel="top" title="e-SDK Document 1.2.28.0 documentation" href="../../index.html"/>
+        <link rel="up" title="eSDK common functions" href="index.html"/>
+        <link rel="next" title="Camera Module Interface" href="../module/index.html"/>
+        <link rel="prev" title="eSDK common functions" href="index.html"/> 
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home">
+          
+
+          <!--
+            
+            <img src="../../_static/lucid-white.svg" class="logo" />
+          -->
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.2.28
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome to e-SDK’s documentation!</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">e-SDK API</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">eSDK common functions</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">esdk.h</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module/index.html">Camera Module Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/index.html">Device Control Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/imx500/index.html">IMX500 Specific API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../i2c/index.html">I2C Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../spi/index.html">SPI Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../types.html">e-SDK types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contact.html">Contact Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../revision.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">e-SDK Document</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">e-SDK API</a> &raquo;</li>
+        
+          <li><a href="index.html">eSDK common functions</a> &raquo;</li>
+        
+      <li>esdk.h</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="esdk-h">
+<h1>esdk.h<a class="headerlink" href="#esdk-h" title="Permalink to this headline">¶</a></h1>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// =============================================================================</span>
+<span class="c1">// esdk.h</span>
+<span class="c1">//</span>
+<span class="c1">//  Copyright (C) 202-2019 Lucid Vision Labs, Inc. All Rights Reserved.</span>
+<span class="c1">//</span>
+<span class="c1">//  This software is the confidential and proprietary information of</span>
+<span class="c1">//  Lucid Vision Labs, Inc. (&quot;Confidential Information&quot;). You shall not</span>
+<span class="c1">//  disclose such Confidential Information and shall use it only in</span>
+<span class="c1">//  accordance with the terms of the license agreement you entered into</span>
+<span class="c1">//  with Lucid Vision Labs, Inc.</span>
+<span class="c1">//</span>
+<span class="c1">//  LUCID VISION LABS, INC. MAKES NO REPRESENTATIONS OR WARRANTIES ABOUT THE</span>
+<span class="c1">//  SUITABILITY OF THE SOFTWARE, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT</span>
+<span class="c1">//  LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR</span>
+<span class="c1">//  A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. LUCID VISION LABS, INC. SHALL NOT</span>
+<span class="c1">//  BE LIABLE FOR ANY DAMAGES SUFFERED BY LICENSEE AS A RESULT OF USING,</span>
+<span class="c1">//  MODIFYING OR DISTRIBUTING THIS SOFTWARE OR ITS DERIVATIVES.</span>
+<span class="c1">// =============================================================================</span>
+<span class="cm">/*!</span>
+<span class="cm">  \file     esdk.h</span>
+<span class="cm">  \version  1.0.0</span>
+<span class="cm">  \brief    eSDK initialize/dispose functions (SDK common functions)</span>
+<span class="cm">*/</span>
+
+<span class="cp">#ifndef E_SDK_H_</span>
+<span class="cp">#define E_SDK_H_</span>
+<span class="cp">#ifdef __cplusplus</span>
+<span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="p">{</span>
+<span class="cp">#endif</span>
+
+<span class="c1">// Includes --------------------------------------------------------------------</span>
+<span class="cp">#include</span> <span class="cpf">&quot;es_types.h&quot;</span><span class="cp"></span>
+
+<span class="c1">// Enums -----------------------------------------------------------------------</span>
+<span class="cm">/**</span>
+<span class="cm">* This enum represents the type of platform</span>
+<span class="cm">*/</span>
+<span class="k">typedef</span> <span class="k">enum</span>
+<span class="p">{</span>
+  <span class="n">ES_PLATFORM_TYPE_UNKNOWN</span>        <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>        <span class="cm">/*!&lt; Unknown platform type*/</span>
+
+  <span class="c1">// RasPi</span>
+  <span class="n">ES_RASPI_SONY_POC</span>               <span class="o">=</span> <span class="mh">0x1001</span><span class="p">,</span>   <span class="cm">/*!&lt; RasPi with Sony PoC module */</span>
+  <span class="n">ES_RASPI_LUCID_DETECT</span>           <span class="o">=</span> <span class="mh">0x1100</span><span class="p">,</span>   <span class="cm">/*!&lt; This option lets the SDK to decide which module is connected */</span>
+  <span class="n">ES_RASPI_LUCID_TYPE2A</span><span class="p">,</span>                      <span class="cm">/*!&lt; RasPi with Lucid Type2A module */</span>
+  <span class="n">ES_RASPI_LUCID_TYPE2A_GPIO</span><span class="p">,</span>                 <span class="cm">/*!&lt; RasPi with Lucid Type2A module and GPIO option board */</span>
+  <span class="n">ES_RASPI_LUCID_CM4</span><span class="p">,</span>                         <span class="cm">/*!&lt; Lucid&#39;s RasPi CM4 camera*/</span>
+
+  <span class="c1">// ESP32</span>
+  <span class="n">ES_ESP32_LUCID_TYPE3_PRE_TS</span>     <span class="o">=</span> <span class="mh">0x2101</span><span class="p">,</span>   <span class="cm">/*!&lt; ESP32 pre-TS */</span>
+  <span class="n">ES_ESP32_LUCID_TYPE3_TS</span><span class="p">,</span>                    <span class="cm">/*!&lt; ESP32 TS */</span>
+  <span class="n">ES_ESP32_LUCID_TYPE3_TS_WIFI</span><span class="p">,</span>               <span class="cm">/*!&lt; ESP32 TS (WIFI variant) */</span>
+  <span class="n">ES_ESP32_LUCID_TYPE3_ES</span><span class="p">,</span>                    <span class="cm">/*!&lt; ESP32 ES */</span>
+  <span class="n">ES_ESP32_LUCID_TYPE3_ES_WIFI</span><span class="p">,</span>               <span class="cm">/*!&lt; ESP32 ES (WIFI variant) */</span>
+
+  <span class="c1">// Standalone camera</span>
+  <span class="n">ES_CAM_LUCID_TRITON</span>             <span class="o">=</span> <span class="mh">0x3101</span><span class="p">,</span>   <span class="cm">/*!&lt; Lucid Triton (Phoenix) */</span>
+
+<span class="p">}</span> <span class="n">ES_PLATFORM_TYPE</span><span class="p">;</span>
+
+<span class="c1">// Typedefs --------------------------------------------------------------------</span>
+<span class="cm">/**</span>
+<span class="cm">* This structure holds necessary parameters for initializing the SDK</span>
+<span class="cm">*/</span>
+<span class="k">typedef</span> <span class="k">struct</span>
+<span class="p">{</span>
+  <span class="kt">size_t</span>  <span class="n">spi_tx_buffer_size</span><span class="p">;</span>  <span class="cm">/*!&lt; Size of the SPI internal TX buffer */</span>
+  <span class="kt">size_t</span>  <span class="n">spi_rx_buffer_size</span><span class="p">;</span>  <span class="cm">/*!&lt; Size of the SPI internal RX buffer */</span>
+<span class="p">}</span> <span class="n">es_InitParameter</span><span class="p">;</span>
+
+
+<span class="c1">// Functions -------------------------------------------------------------------</span>
+<span class="cm">/**</span>
+<span class="cm"> * \b esInit initializes the SDK and reserves necessary resources.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inType          Specify the type of the platform</span>
+<span class="cm"> * @param[in]     inInitParameter SDK initialization parameter (can be NULL = use the default)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esInit</span><span class="p">(</span><span class="n">ES_PLATFORM_TYPE</span> <span class="n">inType</span><span class="p">,</span> <span class="k">const</span> <span class="n">es_InitParameter</span> <span class="o">*</span><span class="n">inInitParameter</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esGetPlatformType retrieves the platform type that was specified or</span>
+<span class="cm"> *  detected by the call of esInit().</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[out]    outType         the type of the platform</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esGetPlatformType</span><span class="p">(</span><span class="n">ES_PLATFORM_TYPE</span> <span class="o">*</span><span class="n">outType</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esDispose discards reserved resources by the SDK</span>
+<span class="cm"> *</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esDispose</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esGetErrorStr retrieves an error code string for a specified error</span>
+<span class="cm"> *</span>
+<span class="cm"> * @return        Error code string</span>
+<span class="cm"> */</span>
+<span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="nf">esGetErrorStr</span><span class="p">(</span><span class="n">ES_API_ERROR</span> <span class="n">inError</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esGetPlatformTypeStr retrieves an ES_PLATFORM_TYPE string</span>
+<span class="cm"> *</span>
+<span class="cm"> * @return        ES_PLATFORM_TYPE string</span>
+<span class="cm"> */</span>
+<span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="nf">esGetPlatformTypeStr</span><span class="p">(</span><span class="n">ES_PLATFORM_TYPE</span> <span class="n">inType</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esGetPlatformTypeFromStr retrieves an ES_PLATFORM_TYPE from string</span>
+<span class="cm"> *</span>
+<span class="cm"> * @return        ES_PLATFORM_TYPE</span>
+<span class="cm"> */</span>
+<span class="n">ES_PLATFORM_TYPE</span> <span class="nf">esGetPlatformTypeFromStr</span><span class="p">(</span><span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">inStr</span><span class="p">);</span>
+
+<span class="cp">#ifdef __cplusplus</span>
+<span class="p">}</span>
+<span class="cp">#endif</span>
+<span class="cp">#endif  </span><span class="c1">// E_SDK_MODULE_H_</span>
+</pre></div>
+</div>
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="../module/index.html" class="btn btn-neutral float-right" title="Camera Module Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="index.html" class="btn btn-neutral" title="eSDK common functions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2021-2019, Lucid Vision Labs.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../../',
+            VERSION:'1.2.28.0',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../../_static/jquery.js"></script>
+      <script type="text/javascript" src="../../_static/underscore.js"></script>
+      <script type="text/javascript" src="../../_static/doctools.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>

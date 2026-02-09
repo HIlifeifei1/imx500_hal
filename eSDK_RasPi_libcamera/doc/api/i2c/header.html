@@ -1,0 +1,619 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>es_i2c.h &mdash; e-SDK Document 1.2.28.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="../../genindex.html"/>
+        <link rel="search" title="Search" href="../../search.html"/>
+    <link rel="top" title="e-SDK Document 1.2.28.0 documentation" href="../../index.html"/>
+        <link rel="up" title="I2C Bus Access Interface" href="index.html"/>
+        <link rel="next" title="SPI Bus Access Interface" href="../spi/index.html"/>
+        <link rel="prev" title="I2C Bus Access Interface" href="index.html"/> 
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home">
+          
+
+          <!--
+            
+            <img src="../../_static/lucid-white.svg" class="logo" />
+          -->
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.2.28
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome to e-SDK’s documentation!</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">e-SDK API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../sdk/index.html">eSDK common functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module/index.html">Camera Module Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/index.html">Device Control Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/imx500/index.html">IMX500 Specific API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">I2C Bus Access Interface</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">es_i2c.h</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../spi/index.html">SPI Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../types.html">e-SDK types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contact.html">Contact Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../revision.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">e-SDK Document</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">e-SDK API</a> &raquo;</li>
+        
+          <li><a href="index.html">I2C Bus Access Interface</a> &raquo;</li>
+        
+      <li>es_i2c.h</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="es-i2c-h">
+<h1>es_i2c.h<a class="headerlink" href="#es-i2c-h" title="Permalink to this headline">¶</a></h1>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// =============================================================================</span>
+<span class="c1">// es_i2c.h</span>
+<span class="c1">//</span>
+<span class="c1">//  Copyright (C) 2020-2019 Lucid Vision Labs, Inc. All Rights Reserved.</span>
+<span class="c1">//</span>
+<span class="c1">//  This software is the confidential and proprietary information of</span>
+<span class="c1">//  Lucid Vision Labs, Inc. (&quot;Confidential Information&quot;). You shall not</span>
+<span class="c1">//  disclose such Confidential Information and shall use it only in</span>
+<span class="c1">//  accordance with the terms of the license agreement you entered into</span>
+<span class="c1">//  with Lucid Vision Labs, Inc.</span>
+<span class="c1">//</span>
+<span class="c1">//  LUCID VISION LABS, INC. MAKES NO REPRESENTATIONS OR WARRANTIES ABOUT THE</span>
+<span class="c1">//  SUITABILITY OF THE SOFTWARE, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT</span>
+<span class="c1">//  LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR</span>
+<span class="c1">//  A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. LUCID VISION LABS, INC. SHALL NOT</span>
+<span class="c1">//  BE LIABLE FOR ANY DAMAGES SUFFERED BY LICENSEE AS A RESULT OF USING,</span>
+<span class="c1">//  MODIFYING OR DISTRIBUTING THIS SOFTWARE OR ITS DERIVATIVES.</span>
+<span class="c1">// =============================================================================</span>
+<span class="cm">/*!</span>
+<span class="cm">  \file     es_i2c.h</span>
+<span class="cm">  \version  1.0.0</span>
+<span class="cm">  \brief    I2C bus access functions (I2C bus access interface)</span>
+<span class="cm">*/</span>
+
+<span class="cp">#ifndef E_SDK_I2C_H_</span>
+<span class="cp">#define E_SDK_I2C_H_</span>
+<span class="cp">#ifdef __cplusplus</span>
+<span class="k">extern</span> <span class="s">&quot;C&quot;</span> <span class="p">{</span>
+<span class="cp">#endif</span>
+
+<span class="c1">// Includes --------------------------------------------------------------------</span>
+<span class="cp">#include</span> <span class="cpf">&quot;es_types.h&quot;</span><span class="cp"></span>
+
+<span class="c1">// Types -----------------------------------------------------------------------</span>
+<span class="cm">/**</span>
+<span class="cm">* Handle for the I2C bus</span>
+<span class="cm">*/</span>
+<span class="k">typedef</span> <span class="k">const</span> <span class="kt">void</span>  <span class="o">*</span><span class="n">esI2C_Handle</span><span class="p">;</span>
+
+<span class="cm">/**</span>
+<span class="cm">* This structure holds necessary information for I2C combined read/write operations</span>
+<span class="cm">*/</span>
+<span class="k">typedef</span> <span class="k">struct</span>
+<span class="p">{</span>
+  <span class="kt">bool</span>    <span class="n">isRead</span><span class="p">;</span>     <span class="cm">/*!&lt; Set this flag, if the operation is read */</span>
+  <span class="n">uint16</span>  <span class="n">address</span><span class="p">;</span>    <span class="cm">/*!&lt; i2c slave address */</span>
+  <span class="n">uint8</span>   <span class="o">*</span><span class="n">data</span><span class="p">;</span>      <span class="cm">/*!&lt; Pointer to data */</span>
+  <span class="kt">size_t</span>  <span class="n">size</span><span class="p">;</span>       <span class="cm">/*!&lt; Size of data */</span>
+<span class="p">}</span> <span class="n">esI2C_Transaction</span><span class="p">;</span>
+
+<span class="cm">/**</span>
+<span class="cm">* This structure holds necessary information for writing i2c register</span>
+<span class="cm">*/</span>
+<span class="k">typedef</span> <span class="k">struct</span>
+<span class="p">{</span>
+  <span class="n">uint16</span>  <span class="n">address</span><span class="p">;</span>
+  <span class="n">uint16</span>  <span class="n">data</span><span class="p">;</span>
+<span class="p">}</span> <span class="n">esI2C_RegisterData</span><span class="p">;</span>
+
+<span class="cp">#define ES_I2C_REG_DATA_TABLE_EOT       0xFFFF</span>
+<span class="cp">#define ES_REGISTER_TABLE_MAX_NUM       (16*1024*1024)   </span><span class="c1">// 16M entries</span>
+
+<span class="c1">// Functions -------------------------------------------------------------------</span>
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_Open opens and initializes a i2c bus from the specified</span>
+<span class="cm"> * module handle.</span>
+<span class="cm"> * The opened bus must be closed (\b esI2C_Close) when no longer needed.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[out]    outI2C          Opend, reday-to-use handle for the i2c bus</span>
+<span class="cm"> * @param[in]     inModule        Handle for the module</span>
+<span class="cm"> * @param[in]     inIndex         Index of the i2c bus</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> *                ES_RESULT_HANDLE_ALREADY_OPENED means that the i2c bus is already</span>
+<span class="cm"> *                opened. In this case, the function set a valid handle to outI2C</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_Open</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="o">*</span><span class="n">outI2C</span><span class="p">,</span> <span class="n">esModuleHandle</span> <span class="n">inModule</span><span class="p">,</span> <span class="kt">int</span> <span class="n">inIndex</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_Close closes and cleans up a i2c bus opened by</span>
+<span class="cm"> * \b esI2C_Open.</span>
+<span class="cm"> * The opened bus must be closed by this function when no longer needed.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C           Handle of the i2c bus for closing</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_Close</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_GetNum retrieves the number of the i2c bus associated</span>
+<span class="cm"> * with the specified module handle</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inModule        Handle of the module</span>
+<span class="cm"> * @param[out]    outNum          Number of the bus</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_GetNum</span><span class="p">(</span><span class="n">esModuleHandle</span> <span class="n">inModule</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">outNum</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_GetName copies the name of the i2c bus specified by an index into the buffer.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inModule        Handle of the module</span>
+<span class="cm"> * @param[in]     inIndex         Index of the i2c bus</span>
+<span class="cm"> * @param[inout]  ioBufSize       Size of the buffer (The function sets the length of the name copied into the buffer)</span>
+<span class="cm"> * @param[out]    outBuf          Buffer for storing the name of the device (Null terminated char string)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_GetName</span><span class="p">(</span><span class="n">esModuleHandle</span> <span class="n">inModule</span><span class="p">,</span> <span class="kt">int</span> <span class="n">inIndex</span><span class="p">,</span>
+                           <span class="kt">size_t</span> <span class="o">*</span><span class="n">ioBufSize</span><span class="p">,</span> <span class="kt">char</span> <span class="o">*</span><span class="n">outBuf</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_Write writes data to the i2c slave device specified by the inSlaveAddr</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C           Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr     I2C slave address</span>
+<span class="cm"> * @param[in]     inData          Data to write</span>
+<span class="cm"> * @param[in]     inByteCount     Write size in byte</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_Write</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                         <span class="k">const</span> <span class="n">uint8</span> <span class="o">*</span><span class="n">inData</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">inByteCount</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_Read reads data from the i2c slave device and copies received data</span>
+<span class="cm"> * into outData</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C           Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr     I2C slave address</span>
+<span class="cm"> * @param[out]    outData         Buffer to store read data</span>
+<span class="cm"> * @param[in]     inByteCount     Read size in byte</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_Read</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                        <span class="n">uint8</span> <span class="o">*</span><span class="n">outData</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">inByteCount</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_ReadWrite performs combined read/write transactions on the specified</span>
+<span class="cm"> * i2c bus</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     ioTransaction     List of i2c transaction</span>
+<span class="cm"> * @param[in]     inTransactionNum  number of transactions</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_ReadWrite</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span>
+                             <span class="n">esI2C_Transaction</span> <span class="o">*</span><span class="n">ioTransaction</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">inTransactionNum</span><span class="p">);</span>
+
+<span class="c1">// Register access related functions</span>
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_ReadRegister performs register read on the specified</span>
+<span class="cm"> * i2c bus (Addr : 16bit, Data : 8bit)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[out]    outData           Buffer to store read data (uint8)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_ReadRegister</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                <span class="n">uint16</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">uint8</span> <span class="o">*</span><span class="n">outData</span><span class="p">);</span>
+
+<span class="c1">// Register access related functions</span>
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_ReadRegister16 performs register read on the specified</span>
+<span class="cm"> * i2c bus (Addr : 16bit, Data : 16bit)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[out]    outData           Buffer to store read data (uint16)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_ReadRegister16</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                  <span class="n">uint16</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">uint16</span> <span class="o">*</span><span class="n">outData</span><span class="p">);</span>
+
+<span class="c1">// Register access related functions</span>
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_ReadRegister16 performs register read on the specified</span>
+<span class="cm"> * i2c bus (Addr : 16bit, Data : 32bit)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[out]    outData           Buffer to store read data (uint32)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_ReadRegister32</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                  <span class="n">uint16</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">uint32</span> <span class="o">*</span><span class="n">outData</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_ReadRegisterA8 performs register read on the specified</span>
+<span class="cm"> * i2c bus (Addr : 16bit, Data : 8bit)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[out]    outData           Buffer to store read data</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_ReadRegisterA8</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                  <span class="n">uint8</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">uint8</span> <span class="o">*</span><span class="n">outData</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_ReadRegisterEx performs register read on the specified</span>
+<span class="cm"> * i2c bus</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[in]     inRegAddrSize     Size of the register address data (1/2/4/-2/-4 only. minus means flip endian)</span>
+<span class="cm"> * @param[out]    outData           Buffer to store read data</span>
+<span class="cm"> * @param[in]     inSize            Read size in byte  (1/2/4/-2/-4 only. minus means flip endian)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_ReadRegisterEx</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                  <span class="k">const</span> <span class="n">uint32</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">int8</span> <span class="n">inRegAddrSize</span><span class="p">,</span>
+                                  <span class="kt">void</span> <span class="o">*</span><span class="n">outData</span><span class="p">,</span> <span class="n">int8</span> <span class="n">inSize</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_WriteRegister performs register write on the specified</span>
+<span class="cm"> * i2c bus (Addr : 16bit, Data : 8bit)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[out]    inData            Buffer to store write data</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_WriteRegister</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                <span class="n">uint16</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">uint8</span> <span class="n">inData</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_WriteRegister16 performs register write on the specified</span>
+<span class="cm"> * i2c bus (Addr : 16bit, Data : 16bit)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[out]    inData            Buffer to store write data</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_WriteRegister16</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                <span class="n">uint16</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inData</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_WriteRegister32 performs register write on the specified</span>
+<span class="cm"> * i2c bus (Addr : 16bit, Data : 32bit)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[out]    inData            Buffer to store write data</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_WriteRegister32</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                <span class="n">uint16</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">uint32</span> <span class="n">inData</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_WriteRegisterA8 performs register write on the specified</span>
+<span class="cm"> * i2c bus (Addr : 8bit, Data : 8bit)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[out]    inData            Buffer to store write data</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_WriteRegisterA8</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                  <span class="n">uint8</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">uint8</span> <span class="n">inData</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_WriteRegisterEx performs register write on the specified</span>
+<span class="cm"> * i2c bus</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[in]     inRegAddrSize     Size of the register address data (1/2/4/-2/-4 only. minus means flip endian)</span>
+<span class="cm"> * @param[out]    inData            Buffer to store write data</span>
+<span class="cm"> * @param[in]     inSize            Read size in byte (1/2/4/-2/-4 only. minus means flip endian)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_WriteRegisterEx</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                  <span class="n">uint32</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">int8</span> <span class="n">inRegAddrSize</span><span class="p">,</span>
+                                  <span class="k">const</span> <span class="kt">void</span> <span class="o">*</span><span class="n">inData</span><span class="p">,</span> <span class="n">int8</span> <span class="n">inSize</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_WaitRegister waits for changing the register value to the specified value</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[in]     inData            Register value to wait</span>
+<span class="cm"> * @param[in]     inTimeout         Wait timeout [ms]</span>
+<span class="cm"> * @param[in]     inInterval        Polling interval [ms]</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_WaitRegister</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                <span class="n">uint16</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">uint8</span> <span class="n">inData</span><span class="p">,</span>
+                                <span class="n">uint32</span> <span class="n">inTimeout</span><span class="p">,</span> <span class="n">uint32</span> <span class="n">inInterval</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_WaitRegisterA8 waits for changing the register value to the specified value</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[in]     inData            Register value to wait</span>
+<span class="cm"> * @param[in]     inTimeout         Wait timeout [ms]</span>
+<span class="cm"> * @param[in]     inInterval        Polling interval [ms]</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_WaitRegisterA8</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                  <span class="n">uint8</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">uint8</span> <span class="n">inData</span><span class="p">,</span>
+                                  <span class="n">uint32</span> <span class="n">inTimeout</span><span class="p">,</span> <span class="n">uint32</span> <span class="n">inInterval</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_WaitRegisterEx waits for changing the register value to the specified value</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inRegAddr         Register address data</span>
+<span class="cm"> * @param[in]     inRegAddrSize     Size of the register address data (1/2/4/-2/-4 only. minus means flip endian)</span>
+<span class="cm"> * @param[in]     inData            Register value to wait</span>
+<span class="cm"> * @param[in]     inSize            Read size in byte (1/2/4/-2/-4 only. minus means flip endian)</span>
+<span class="cm"> * @param[in]     inTimeout         Wait timeout [ms]</span>
+<span class="cm"> * @param[in]     inInterval        Polling interval [ms]</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_WaitRegisterEx</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                  <span class="n">uint32</span> <span class="n">inRegAddr</span><span class="p">,</span> <span class="n">int8</span> <span class="n">inRegAddrSize</span><span class="p">,</span>
+                                  <span class="k">const</span> <span class="kt">void</span> <span class="o">*</span><span class="n">inData</span><span class="p">,</span> <span class="n">int8</span> <span class="n">inSize</span><span class="p">,</span>
+                                  <span class="n">uint32</span> <span class="n">inTimeout</span><span class="p">,</span> <span class="n">uint32</span> <span class="n">inInterval</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_WriteRegisterTable performs register writes using the register table</span>
+<span class="cm"> * on the specified i2c bus (Addr : 16bit, Data : 8bit)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inTable           Pointer for the register table (list of esI2C_RegisterData)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_WriteRegisterTable</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                      <span class="k">const</span> <span class="n">esI2C_RegisterData</span> <span class="o">*</span><span class="n">inTable</span><span class="p">);</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * \b esI2C_WriteRegisterTableA8 performs register writes using the register table</span>
+<span class="cm"> * on the specified i2c bus (Addr : 8bit, Data : 8bit)</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param[in]     inI2C             Handle of the i2c bus</span>
+<span class="cm"> * @param[in]     inSlaveAddr       I2C slave address</span>
+<span class="cm"> * @param[in]     inTable           Pointer for the register table (list of esI2C_RegisterData)</span>
+<span class="cm"> * @return        Result code for the function. Returns ES_SUCCESS (0) on success</span>
+<span class="cm"> */</span>
+<span class="n">ES_API_ERROR</span> <span class="nf">esI2C_WriteRegisterTableA8</span><span class="p">(</span><span class="n">esI2C_Handle</span> <span class="n">inI2C</span><span class="p">,</span> <span class="n">uint16</span> <span class="n">inSlaveAddr</span><span class="p">,</span>
+                                        <span class="k">const</span> <span class="n">esI2C_RegisterData</span> <span class="o">*</span><span class="n">inTable</span><span class="p">);</span>
+
+<span class="cp">#ifdef __cplusplus</span>
+<span class="p">}</span>
+<span class="cp">#endif</span>
+<span class="cp">#endif  </span><span class="c1">// E_SDK_I2C_H_</span>
+</pre></div>
+</div>
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="../spi/index.html" class="btn btn-neutral float-right" title="SPI Bus Access Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="index.html" class="btn btn-neutral" title="I2C Bus Access Interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2021-2019, Lucid Vision Labs.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../../',
+            VERSION:'1.2.28.0',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../../_static/jquery.js"></script>
+      <script type="text/javascript" src="../../_static/underscore.js"></script>
+      <script type="text/javascript" src="../../_static/doctools.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>

@@ -1,0 +1,761 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>I2C Bus Access Interface &mdash; e-SDK Document 1.2.28.0 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+  
+
+  
+    <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="../../genindex.html"/>
+        <link rel="search" title="Search" href="../../search.html"/>
+    <link rel="top" title="e-SDK Document 1.2.28.0 documentation" href="../../index.html"/>
+        <link rel="up" title="e-SDK API" href="../index.html"/>
+        <link rel="next" title="es_i2c.h" href="header.html"/>
+        <link rel="prev" title="device/es_imx500.h" href="../device/imx500/header.html"/> 
+
+  
+  <script src="../../_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="../../index.html" class="icon icon-home">
+          
+
+          <!--
+            
+            <img src="../../_static/lucid-white.svg" class="logo" />
+          -->
+          </a>
+
+          
+            
+            
+              <div class="version">
+                1.2.28
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome to e-SDK’s documentation!</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">e-SDK API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../sdk/index.html">eSDK common functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module/index.html">Camera Module Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/index.html">Device Control Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device/imx500/index.html">IMX500 Specific API</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">I2C Bus Access Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="header.html">es_i2c.h</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../spi/index.html">SPI Bus Access Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../types.html">e-SDK types</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contact.html">Contact Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../revision.html">Revision History</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">e-SDK Document</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../index.html">e-SDK API</a> &raquo;</li>
+        
+      <li>I2C Bus Access Interface</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="i2c-bus-access-interface">
+<h1>I2C Bus Access Interface<a class="headerlink" href="#i2c-bus-access-interface" title="Permalink to this headline">¶</a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="header.html">es_i2c.h</a></li>
+</ul>
+</div>
+<p>I2C bus access functions (I2C bus access interface) </p>
+<p><dl class="simple">
+<dt><strong>Version</strong></dt><dd><p>1.0.0 </p>
+</dd>
+</dl>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-defines">Defines</p>
+<dl class="cpp macro">
+<dt id="c.ES_I2C_REG_DATA_TABLE_EOT">
+<span class="target" id="es__i2c_8h_1a04aa21848a267d7ea33a5ed2feab374f"></span><code class="sig-name descname"><span class="pre">ES_I2C_REG_DATA_TABLE_EOT</span></code><a class="headerlink" href="#c.ES_I2C_REG_DATA_TABLE_EOT" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt id="c.ES_REGISTER_TABLE_MAX_NUM">
+<span class="target" id="es__i2c_8h_1af2032a917768557ede38cd2568860891"></span><code class="sig-name descname"><span class="pre">ES_REGISTER_TABLE_MAX_NUM</span></code><a class="headerlink" href="#c.ES_REGISTER_TABLE_MAX_NUM" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-typedefs">Typedefs</p>
+<dl class="cpp type">
+<dt id="_CPPv412esI2C_Handle">
+<span id="_CPPv312esI2C_Handle"></span><span id="_CPPv212esI2C_Handle"></span><span id="esI2C_Handle"></span><span class="target" id="es__i2c_8h_1a939d5cffd644a13c3e46a680d7ea285f"></span><em class="property"><span class="pre">typedef</span> </em><em class="property"><span class="pre">const</span></em> <span class="pre">void</span> <span class="pre">*</span><code class="sig-name descname"><span class="pre">esI2C_Handle</span></code><a class="headerlink" href="#_CPPv412esI2C_Handle" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Handle for the I2C bus </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt id="_CPPv410esI2C_OpenP12esI2C_Handle14esModuleHandlei">
+<span id="_CPPv310esI2C_OpenP12esI2C_Handle14esModuleHandlei"></span><span id="_CPPv210esI2C_OpenP12esI2C_Handle14esModuleHandlei"></span><span id="esI2C_Open__esI2C_HandleP.esModuleHandle.i"></span><span class="target" id="es__i2c_8h_1a307f61ed95cd6de14d65c60d78d9983b"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_Open</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <span class="pre">*</span><em><span class="pre">outI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <em><span class="pre">inIndex</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410esI2C_OpenP12esI2C_Handle14esModuleHandlei" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_Open</strong> opens and initializes a i2c bus from the specified module handle. The opened bus must be closed (<strong>esI2C_Close</strong>) when no longer needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[out] outI2C</strong> – Opend, reday-to-use handle for the i2c bus </p></li>
+<li><p><strong>[in] inModule</strong> – Handle for the module </p></li>
+<li><p><strong>[in] inIndex</strong> – Index of the i2c bus </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success ES_RESULT_HANDLE_ALREADY_OPENED means that the i2c bus is already opened. In this case, the function set a valid handle to outI2C </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv411esI2C_Close12esI2C_Handle">
+<span id="_CPPv311esI2C_Close12esI2C_Handle"></span><span id="_CPPv211esI2C_Close12esI2C_Handle"></span><span id="esI2C_Close__esI2C_Handle"></span><span class="target" id="es__i2c_8h_1a787e217a1fb3019216c22765a9a9b6bf"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_Close</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411esI2C_Close12esI2C_Handle" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_Close</strong> closes and cleans up a i2c bus opened by <strong>esI2C_Open</strong>. The opened bus must be closed by this function when no longer needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>[in] inI2C</strong> – Handle of the i2c bus for closing </p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv412esI2C_GetNum14esModuleHandlePi">
+<span id="_CPPv312esI2C_GetNum14esModuleHandlePi"></span><span id="_CPPv212esI2C_GetNum14esModuleHandlePi"></span><span id="esI2C_GetNum__esModuleHandle.iP"></span><span class="target" id="es__i2c_8h_1a7e8a500486eb65965ec426a30327a21f"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_GetNum</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <span class="pre">*</span><em><span class="pre">outNum</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv412esI2C_GetNum14esModuleHandlePi" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_GetNum</strong> retrieves the number of the i2c bus associated with the specified module handle</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[out] outNum</strong> – Number of the bus </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv413esI2C_GetName14esModuleHandleiP6size_tPc">
+<span id="_CPPv313esI2C_GetName14esModuleHandleiP6size_tPc"></span><span id="_CPPv213esI2C_GetName14esModuleHandleiP6size_tPc"></span><span id="esI2C_GetName__esModuleHandle.i.sP.cP"></span><span class="target" id="es__i2c_8h_1a8c1134fa085acf54a2f48c64a8073f9b"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_GetName</span></code><span class="sig-paren">(</span><a class="reference internal" href="../types.html#_CPPv414esModuleHandle" title="esModuleHandle"><span class="pre">esModuleHandle</span></a> <em><span class="pre">inModule</span></em>, <span class="pre">int</span> <em><span class="pre">inIndex</span></em>, <span class="pre">size_t</span> <span class="pre">*</span><em><span class="pre">ioBufSize</span></em>, <span class="pre">char</span> <span class="pre">*</span><em><span class="pre">outBuf</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413esI2C_GetName14esModuleHandleiP6size_tPc" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_GetName</strong> copies the name of the i2c bus specified by an index into the buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inModule</strong> – Handle of the module </p></li>
+<li><p><strong>[in] inIndex</strong> – Index of the i2c bus </p></li>
+<li><p><strong>[inout] ioBufSize</strong> – Size of the buffer (The function sets the length of the name copied into the buffer) </p></li>
+<li><p><strong>[out] outBuf</strong> – Buffer for storing the name of the device (Null terminated char string) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv411esI2C_Write12esI2C_Handle6uint16PK5uint86size_t">
+<span id="_CPPv311esI2C_Write12esI2C_Handle6uint16PK5uint86size_t"></span><span id="_CPPv211esI2C_Write12esI2C_Handle6uint16PK5uint86size_t"></span><span id="esI2C_Write__esI2C_Handle.uint16.uint8CP.s"></span><span class="target" id="es__i2c_8h_1af41d085ad1d655a51da1f5a94052e400"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_Write</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <em class="property"><span class="pre">const</span></em> <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <span class="pre">*</span><em><span class="pre">inData</span></em>, <span class="pre">size_t</span> <em><span class="pre">inByteCount</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv411esI2C_Write12esI2C_Handle6uint16PK5uint86size_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_Write</strong> writes data to the i2c slave device specified by the inSlaveAddr</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inData</strong> – Data to write </p></li>
+<li><p><strong>[in] inByteCount</strong> – Write size in byte </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv410esI2C_Read12esI2C_Handle6uint16P5uint86size_t">
+<span id="_CPPv310esI2C_Read12esI2C_Handle6uint16P5uint86size_t"></span><span id="_CPPv210esI2C_Read12esI2C_Handle6uint16P5uint86size_t"></span><span id="esI2C_Read__esI2C_Handle.uint16.uint8P.s"></span><span class="target" id="es__i2c_8h_1a1f860f79e0655ffc7479d8470e0ab50d"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_Read</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <span class="pre">*</span><em><span class="pre">outData</span></em>, <span class="pre">size_t</span> <em><span class="pre">inByteCount</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv410esI2C_Read12esI2C_Handle6uint16P5uint86size_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_Read</strong> reads data from the i2c slave device and copies received data into outData</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[out] outData</strong> – Buffer to store read data </p></li>
+<li><p><strong>[in] inByteCount</strong> – Read size in byte </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv415esI2C_ReadWrite12esI2C_HandleP17esI2C_Transaction6size_t">
+<span id="_CPPv315esI2C_ReadWrite12esI2C_HandleP17esI2C_Transaction6size_t"></span><span id="_CPPv215esI2C_ReadWrite12esI2C_HandleP17esI2C_Transaction6size_t"></span><span id="esI2C_ReadWrite__esI2C_Handle.esI2C_TransactionP.s"></span><span class="target" id="es__i2c_8h_1aebb06ac54f302616b6e5bfb0039212ba"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_ReadWrite</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="#_CPPv417esI2C_Transaction" title="esI2C_Transaction"><span class="pre">esI2C_Transaction</span></a> <span class="pre">*</span><em><span class="pre">ioTransaction</span></em>, <span class="pre">size_t</span> <em><span class="pre">inTransactionNum</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415esI2C_ReadWrite12esI2C_HandleP17esI2C_Transaction6size_t" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_ReadWrite</strong> performs combined read/write transactions on the specified i2c bus</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] ioTransaction</strong> – List of i2c transaction </p></li>
+<li><p><strong>[in] inTransactionNum</strong> – number of transactions </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv418esI2C_ReadRegister12esI2C_Handle6uint166uint16P5uint8">
+<span id="_CPPv318esI2C_ReadRegister12esI2C_Handle6uint166uint16P5uint8"></span><span id="_CPPv218esI2C_ReadRegister12esI2C_Handle6uint166uint16P5uint8"></span><span id="esI2C_ReadRegister__esI2C_Handle.uint16.uint16.uint8P"></span><span class="target" id="es__i2c_8h_1a6fe4d61d1d8c20bbd76b7070b70b847f"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_ReadRegister</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <span class="pre">*</span><em><span class="pre">outData</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv418esI2C_ReadRegister12esI2C_Handle6uint166uint16P5uint8" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_ReadRegister</strong> performs register read on the specified i2c bus (Addr : 16bit, Data : 8bit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[out] outData</strong> – Buffer to store read data (uint8) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv420esI2C_ReadRegister1612esI2C_Handle6uint166uint16P6uint16">
+<span id="_CPPv320esI2C_ReadRegister1612esI2C_Handle6uint166uint16P6uint16"></span><span id="_CPPv220esI2C_ReadRegister1612esI2C_Handle6uint166uint16P6uint16"></span><span id="esI2C_ReadRegister16__esI2C_Handle.uint16.uint16.uint16P"></span><span class="target" id="es__i2c_8h_1af93da09aa3711c71667acdfe86111d41"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_ReadRegister16</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <span class="pre">*</span><em><span class="pre">outData</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420esI2C_ReadRegister1612esI2C_Handle6uint166uint16P6uint16" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_ReadRegister16</strong> performs register read on the specified i2c bus (Addr : 16bit, Data : 16bit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[out] outData</strong> – Buffer to store read data (uint16) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv420esI2C_ReadRegister3212esI2C_Handle6uint166uint16P6uint32">
+<span id="_CPPv320esI2C_ReadRegister3212esI2C_Handle6uint166uint16P6uint32"></span><span id="_CPPv220esI2C_ReadRegister3212esI2C_Handle6uint166uint16P6uint32"></span><span id="esI2C_ReadRegister32__esI2C_Handle.uint16.uint16.uint32P"></span><span class="target" id="es__i2c_8h_1a1decc895ae52dc23295fe8f381f99db5"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_ReadRegister32</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <span class="pre">*</span><em><span class="pre">outData</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420esI2C_ReadRegister3212esI2C_Handle6uint166uint16P6uint32" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_ReadRegister16</strong> performs register read on the specified i2c bus (Addr : 16bit, Data : 32bit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[out] outData</strong> – Buffer to store read data (uint32) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv420esI2C_ReadRegisterA812esI2C_Handle6uint165uint8P5uint8">
+<span id="_CPPv320esI2C_ReadRegisterA812esI2C_Handle6uint165uint8P5uint8"></span><span id="_CPPv220esI2C_ReadRegisterA812esI2C_Handle6uint165uint8P5uint8"></span><span id="esI2C_ReadRegisterA8__esI2C_Handle.uint16.uint8.uint8P"></span><span class="target" id="es__i2c_8h_1a05aa787ab65dbe7fb0185593bc3a142d"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_ReadRegisterA8</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <span class="pre">*</span><em><span class="pre">outData</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420esI2C_ReadRegisterA812esI2C_Handle6uint165uint8P5uint8" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_ReadRegisterA8</strong> performs register read on the specified i2c bus (Addr : 16bit, Data : 8bit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[out] outData</strong> – Buffer to store read data </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv420esI2C_ReadRegisterEx12esI2C_Handle6uint16K6uint324int8Pv4int8">
+<span id="_CPPv320esI2C_ReadRegisterEx12esI2C_Handle6uint16K6uint324int8Pv4int8"></span><span id="_CPPv220esI2C_ReadRegisterEx12esI2C_Handle6uint16K6uint324int8Pv4int8"></span><span id="esI2C_ReadRegisterEx__esI2C_Handle.uint16.uint32C.int8.voidP.int8"></span><span class="target" id="es__i2c_8h_1a20726cfeff7c8bb0bcb7201dda1d7c50"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_ReadRegisterEx</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <em class="property"><span class="pre">const</span></em> <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv44int8" title="int8"><span class="pre">int8</span></a> <em><span class="pre">inRegAddrSize</span></em>, <span class="pre">void</span> <span class="pre">*</span><em><span class="pre">outData</span></em>, <a class="reference internal" href="../types.html#_CPPv44int8" title="int8"><span class="pre">int8</span></a> <em><span class="pre">inSize</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420esI2C_ReadRegisterEx12esI2C_Handle6uint16K6uint324int8Pv4int8" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_ReadRegisterEx</strong> performs register read on the specified i2c bus</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[in] inRegAddrSize</strong> – Size of the register address data (1/2/4/-2/-4 only. minus means flip endian) </p></li>
+<li><p><strong>[out] outData</strong> – Buffer to store read data </p></li>
+<li><p><strong>[in] inSize</strong> – Read size in byte (1/2/4/-2/-4 only. minus means flip endian) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv419esI2C_WriteRegister12esI2C_Handle6uint166uint165uint8">
+<span id="_CPPv319esI2C_WriteRegister12esI2C_Handle6uint166uint165uint8"></span><span id="_CPPv219esI2C_WriteRegister12esI2C_Handle6uint166uint165uint8"></span><span id="esI2C_WriteRegister__esI2C_Handle.uint16.uint16.uint8"></span><span class="target" id="es__i2c_8h_1a469073b9de88ccd67f07a4611aa3a4f6"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_WriteRegister</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <em><span class="pre">inData</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv419esI2C_WriteRegister12esI2C_Handle6uint166uint165uint8" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_WriteRegister</strong> performs register write on the specified i2c bus (Addr : 16bit, Data : 8bit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[out] inData</strong> – Buffer to store write data </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv421esI2C_WriteRegister1612esI2C_Handle6uint166uint166uint16">
+<span id="_CPPv321esI2C_WriteRegister1612esI2C_Handle6uint166uint166uint16"></span><span id="_CPPv221esI2C_WriteRegister1612esI2C_Handle6uint166uint166uint16"></span><span id="esI2C_WriteRegister16__esI2C_Handle.uint16.uint16.uint16"></span><span class="target" id="es__i2c_8h_1a47a1f570977b3115d53d108358afbe5c"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_WriteRegister16</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inData</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421esI2C_WriteRegister1612esI2C_Handle6uint166uint166uint16" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_WriteRegister16</strong> performs register write on the specified i2c bus (Addr : 16bit, Data : 16bit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[out] inData</strong> – Buffer to store write data </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv421esI2C_WriteRegister3212esI2C_Handle6uint166uint166uint32">
+<span id="_CPPv321esI2C_WriteRegister3212esI2C_Handle6uint166uint166uint32"></span><span id="_CPPv221esI2C_WriteRegister3212esI2C_Handle6uint166uint166uint32"></span><span id="esI2C_WriteRegister32__esI2C_Handle.uint16.uint16.uint32"></span><span class="target" id="es__i2c_8h_1abe437772323ababca4faf7b7ee78b564"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_WriteRegister32</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inData</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421esI2C_WriteRegister3212esI2C_Handle6uint166uint166uint32" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_WriteRegister32</strong> performs register write on the specified i2c bus (Addr : 16bit, Data : 32bit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[out] inData</strong> – Buffer to store write data </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv421esI2C_WriteRegisterA812esI2C_Handle6uint165uint85uint8">
+<span id="_CPPv321esI2C_WriteRegisterA812esI2C_Handle6uint165uint85uint8"></span><span id="_CPPv221esI2C_WriteRegisterA812esI2C_Handle6uint165uint85uint8"></span><span id="esI2C_WriteRegisterA8__esI2C_Handle.uint16.uint8.uint8"></span><span class="target" id="es__i2c_8h_1adbc6db3989552e92bf2d5c7603fd8043"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_WriteRegisterA8</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <em><span class="pre">inData</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421esI2C_WriteRegisterA812esI2C_Handle6uint165uint85uint8" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_WriteRegisterA8</strong> performs register write on the specified i2c bus (Addr : 8bit, Data : 8bit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[out] inData</strong> – Buffer to store write data </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv421esI2C_WriteRegisterEx12esI2C_Handle6uint166uint324int8PKv4int8">
+<span id="_CPPv321esI2C_WriteRegisterEx12esI2C_Handle6uint166uint324int8PKv4int8"></span><span id="_CPPv221esI2C_WriteRegisterEx12esI2C_Handle6uint166uint324int8PKv4int8"></span><span id="esI2C_WriteRegisterEx__esI2C_Handle.uint16.uint32.int8.voidCP.int8"></span><span class="target" id="es__i2c_8h_1a1896dedfc274ec87655d006dd1602445"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_WriteRegisterEx</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv44int8" title="int8"><span class="pre">int8</span></a> <em><span class="pre">inRegAddrSize</span></em>, <em class="property"><span class="pre">const</span></em> <span class="pre">void</span> <span class="pre">*</span><em><span class="pre">inData</span></em>, <a class="reference internal" href="../types.html#_CPPv44int8" title="int8"><span class="pre">int8</span></a> <em><span class="pre">inSize</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421esI2C_WriteRegisterEx12esI2C_Handle6uint166uint324int8PKv4int8" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_WriteRegisterEx</strong> performs register write on the specified i2c bus</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[in] inRegAddrSize</strong> – Size of the register address data (1/2/4/-2/-4 only. minus means flip endian) </p></li>
+<li><p><strong>[out] inData</strong> – Buffer to store write data </p></li>
+<li><p><strong>[in] inSize</strong> – Read size in byte (1/2/4/-2/-4 only. minus means flip endian) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv418esI2C_WaitRegister12esI2C_Handle6uint166uint165uint86uint326uint32">
+<span id="_CPPv318esI2C_WaitRegister12esI2C_Handle6uint166uint165uint86uint326uint32"></span><span id="_CPPv218esI2C_WaitRegister12esI2C_Handle6uint166uint165uint86uint326uint32"></span><span id="esI2C_WaitRegister__esI2C_Handle.uint16.uint16.uint8.uint32.uint32"></span><span class="target" id="es__i2c_8h_1a7b6026706ec39b7c07573ea49afb0abf"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_WaitRegister</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <em><span class="pre">inData</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inTimeout</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inInterval</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv418esI2C_WaitRegister12esI2C_Handle6uint166uint165uint86uint326uint32" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_WaitRegister</strong> waits for changing the register value to the specified value</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[in] inData</strong> – Register value to wait </p></li>
+<li><p><strong>[in] inTimeout</strong> – Wait timeout [ms] </p></li>
+<li><p><strong>[in] inInterval</strong> – Polling interval [ms] </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv420esI2C_WaitRegisterA812esI2C_Handle6uint165uint85uint86uint326uint32">
+<span id="_CPPv320esI2C_WaitRegisterA812esI2C_Handle6uint165uint85uint86uint326uint32"></span><span id="_CPPv220esI2C_WaitRegisterA812esI2C_Handle6uint165uint85uint86uint326uint32"></span><span id="esI2C_WaitRegisterA8__esI2C_Handle.uint16.uint8.uint8.uint32.uint32"></span><span class="target" id="es__i2c_8h_1add5f0462866ee066fbff49cc96f958fc"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_WaitRegisterA8</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <em><span class="pre">inData</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inTimeout</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inInterval</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420esI2C_WaitRegisterA812esI2C_Handle6uint165uint85uint86uint326uint32" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_WaitRegisterA8</strong> waits for changing the register value to the specified value</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[in] inData</strong> – Register value to wait </p></li>
+<li><p><strong>[in] inTimeout</strong> – Wait timeout [ms] </p></li>
+<li><p><strong>[in] inInterval</strong> – Polling interval [ms] </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv420esI2C_WaitRegisterEx12esI2C_Handle6uint166uint324int8PKv4int86uint326uint32">
+<span id="_CPPv320esI2C_WaitRegisterEx12esI2C_Handle6uint166uint324int8PKv4int86uint326uint32"></span><span id="_CPPv220esI2C_WaitRegisterEx12esI2C_Handle6uint166uint324int8PKv4int86uint326uint32"></span><span id="esI2C_WaitRegisterEx__esI2C_Handle.uint16.uint32.int8.voidCP.int8.uint32.uint32"></span><span class="target" id="es__i2c_8h_1aa7ad13fc54a66a276e1ba96180af6d95"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_WaitRegisterEx</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inRegAddr</span></em>, <a class="reference internal" href="../types.html#_CPPv44int8" title="int8"><span class="pre">int8</span></a> <em><span class="pre">inRegAddrSize</span></em>, <em class="property"><span class="pre">const</span></em> <span class="pre">void</span> <span class="pre">*</span><em><span class="pre">inData</span></em>, <a class="reference internal" href="../types.html#_CPPv44int8" title="int8"><span class="pre">int8</span></a> <em><span class="pre">inSize</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inTimeout</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint32" title="uint32"><span class="pre">uint32</span></a> <em><span class="pre">inInterval</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv420esI2C_WaitRegisterEx12esI2C_Handle6uint166uint324int8PKv4int86uint326uint32" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_WaitRegisterEx</strong> waits for changing the register value to the specified value</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inRegAddr</strong> – Register address data </p></li>
+<li><p><strong>[in] inRegAddrSize</strong> – Size of the register address data (1/2/4/-2/-4 only. minus means flip endian) </p></li>
+<li><p><strong>[in] inData</strong> – Register value to wait </p></li>
+<li><p><strong>[in] inSize</strong> – Read size in byte (1/2/4/-2/-4 only. minus means flip endian) </p></li>
+<li><p><strong>[in] inTimeout</strong> – Wait timeout [ms] </p></li>
+<li><p><strong>[in] inInterval</strong> – Polling interval [ms] </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv424esI2C_WriteRegisterTable12esI2C_Handle6uint16PK18esI2C_RegisterData">
+<span id="_CPPv324esI2C_WriteRegisterTable12esI2C_Handle6uint16PK18esI2C_RegisterData"></span><span id="_CPPv224esI2C_WriteRegisterTable12esI2C_Handle6uint16PK18esI2C_RegisterData"></span><span id="esI2C_WriteRegisterTable__esI2C_Handle.uint16.esI2C_RegisterDataCP"></span><span class="target" id="es__i2c_8h_1a1837a3630a38ab46ef9af62592e128cd"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_WriteRegisterTable</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <em class="property"><span class="pre">const</span></em> <a class="reference internal" href="#_CPPv418esI2C_RegisterData" title="esI2C_RegisterData"><span class="pre">esI2C_RegisterData</span></a> <span class="pre">*</span><em><span class="pre">inTable</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv424esI2C_WriteRegisterTable12esI2C_Handle6uint16PK18esI2C_RegisterData" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_WriteRegisterTable</strong> performs register writes using the register table on the specified i2c bus (Addr : 16bit, Data : 8bit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inTable</strong> – Pointer for the register table (list of <a class="reference internal" href="#structes_i2_c___register_data"><span class="std std-ref">esI2C_RegisterData</span></a>) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt id="_CPPv426esI2C_WriteRegisterTableA812esI2C_Handle6uint16PK18esI2C_RegisterData">
+<span id="_CPPv326esI2C_WriteRegisterTableA812esI2C_Handle6uint16PK18esI2C_RegisterData"></span><span id="_CPPv226esI2C_WriteRegisterTableA812esI2C_Handle6uint16PK18esI2C_RegisterData"></span><span id="esI2C_WriteRegisterTableA8__esI2C_Handle.uint16.esI2C_RegisterDataCP"></span><span class="target" id="es__i2c_8h_1a743b25dbdf68dbe3f99e1ea869bc9232"></span><a class="reference internal" href="../types.html#_CPPv412ES_API_ERROR" title="ES_API_ERROR"><span class="pre">ES_API_ERROR</span></a> <code class="sig-name descname"><span class="pre">esI2C_WriteRegisterTableA8</span></code><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv412esI2C_Handle" title="esI2C_Handle"><span class="pre">esI2C_Handle</span></a> <em><span class="pre">inI2C</span></em>, <a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <em><span class="pre">inSlaveAddr</span></em>, <em class="property"><span class="pre">const</span></em> <a class="reference internal" href="#_CPPv418esI2C_RegisterData" title="esI2C_RegisterData"><span class="pre">esI2C_RegisterData</span></a> <span class="pre">*</span><em><span class="pre">inTable</span></em><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426esI2C_WriteRegisterTableA812esI2C_Handle6uint16PK18esI2C_RegisterData" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p><strong>esI2C_WriteRegisterTableA8</strong> performs register writes using the register table on the specified i2c bus (Addr : 8bit, Data : 8bit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>[in] inI2C</strong> – Handle of the i2c bus </p></li>
+<li><p><strong>[in] inSlaveAddr</strong> – I2C slave address </p></li>
+<li><p><strong>[in] inTable</strong> – Pointer for the register table (list of <a class="reference internal" href="#structes_i2_c___register_data"><span class="std std-ref">esI2C_RegisterData</span></a>) </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Result code for the function. Returns ES_SUCCESS (0) on success </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt id="_CPPv417esI2C_Transaction">
+<span id="_CPPv317esI2C_Transaction"></span><span id="_CPPv217esI2C_Transaction"></span><span id="esI2C_Transaction"></span><span class="target" id="structes_i2_c___transaction"></span><em class="property"><span class="pre">struct</span> </em><code class="sig-name descname"><span class="pre">esI2C_Transaction</span></code><a class="headerlink" href="#_CPPv417esI2C_Transaction" title="Permalink to this definition">¶</a><br /></dt>
+<dd><em>#include &lt;es_i2c.h&gt;</em><p>This structure holds necessary information for I2C combined read/write operations </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt id="_CPPv4N17esI2C_Transaction6isReadE">
+<span id="_CPPv3N17esI2C_Transaction6isReadE"></span><span id="_CPPv2N17esI2C_Transaction6isReadE"></span><span id="esI2C_Transaction::isRead__b"></span><span class="target" id="structes_i2_c___transaction_1a1ba0c9f9857ad696d8c3cd03de468fae"></span><span class="pre">bool</span> <code class="sig-name descname"><span class="pre">isRead</span></code><a class="headerlink" href="#_CPPv4N17esI2C_Transaction6isReadE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Set this flag, if the operation is read </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N17esI2C_Transaction7addressE">
+<span id="_CPPv3N17esI2C_Transaction7addressE"></span><span id="_CPPv2N17esI2C_Transaction7addressE"></span><span id="esI2C_Transaction::address__uint16"></span><span class="target" id="structes_i2_c___transaction_1adf43e639a064f4811f52b53ea9b2574e"></span><a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <code class="sig-name descname"><span class="pre">address</span></code><a class="headerlink" href="#_CPPv4N17esI2C_Transaction7addressE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>i2c slave address </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N17esI2C_Transaction4dataE">
+<span id="_CPPv3N17esI2C_Transaction4dataE"></span><span id="_CPPv2N17esI2C_Transaction4dataE"></span><span id="esI2C_Transaction::data__uint8P"></span><span class="target" id="structes_i2_c___transaction_1a37ff4391dae5f118fe84a3e16fae8769"></span><a class="reference internal" href="../types.html#_CPPv45uint8" title="uint8"><span class="pre">uint8</span></a> <span class="pre">*</span><code class="sig-name descname"><span class="pre">data</span></code><a class="headerlink" href="#_CPPv4N17esI2C_Transaction4dataE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Pointer to data </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N17esI2C_Transaction4sizeE">
+<span id="_CPPv3N17esI2C_Transaction4sizeE"></span><span id="_CPPv2N17esI2C_Transaction4sizeE"></span><span id="esI2C_Transaction::size__s"></span><span class="target" id="structes_i2_c___transaction_1a854352f53b148adc24983a58a1866d66"></span><span class="pre">size_t</span> <code class="sig-name descname"><span class="pre">size</span></code><a class="headerlink" href="#_CPPv4N17esI2C_Transaction4sizeE" title="Permalink to this definition">¶</a><br /></dt>
+<dd><p>Size of data </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt id="_CPPv418esI2C_RegisterData">
+<span id="_CPPv318esI2C_RegisterData"></span><span id="_CPPv218esI2C_RegisterData"></span><span id="esI2C_RegisterData"></span><span class="target" id="structes_i2_c___register_data"></span><em class="property"><span class="pre">struct</span> </em><code class="sig-name descname"><span class="pre">esI2C_RegisterData</span></code><a class="headerlink" href="#_CPPv418esI2C_RegisterData" title="Permalink to this definition">¶</a><br /></dt>
+<dd><em>#include &lt;es_i2c.h&gt;</em><p>This structure holds necessary information for writing i2c register </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt id="_CPPv4N18esI2C_RegisterData7addressE">
+<span id="_CPPv3N18esI2C_RegisterData7addressE"></span><span id="_CPPv2N18esI2C_RegisterData7addressE"></span><span id="esI2C_RegisterData::address__uint16"></span><span class="target" id="structes_i2_c___register_data_1adf43e639a064f4811f52b53ea9b2574e"></span><a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <code class="sig-name descname"><span class="pre">address</span></code><a class="headerlink" href="#_CPPv4N18esI2C_RegisterData7addressE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt id="_CPPv4N18esI2C_RegisterData4dataE">
+<span id="_CPPv3N18esI2C_RegisterData4dataE"></span><span id="_CPPv2N18esI2C_RegisterData4dataE"></span><span id="esI2C_RegisterData::data__uint16"></span><span class="target" id="structes_i2_c___register_data_1ad18956a92906074e25050233dd00e99b"></span><a class="reference internal" href="../types.html#_CPPv46uint16" title="uint16"><span class="pre">uint16</span></a> <code class="sig-name descname"><span class="pre">data</span></code><a class="headerlink" href="#_CPPv4N18esI2C_RegisterData4dataE" title="Permalink to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="header.html" class="btn btn-neutral float-right" title="es_i2c.h" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="../device/imx500/header.html" class="btn btn-neutral" title="device/es_imx500.h" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2021-2019, Lucid Vision Labs.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'../../',
+            VERSION:'1.2.28.0',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="../../_static/jquery.js"></script>
+      <script type="text/javascript" src="../../_static/underscore.js"></script>
+      <script type="text/javascript" src="../../_static/doctools.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="../../_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+
+</body>
+</html>
